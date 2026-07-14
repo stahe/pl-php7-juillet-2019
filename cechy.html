@@ -1,0 +1,2147 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do PHP7 na przykładach">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-php7-juillet-2019/cechy.html">
+      
+      
+        <link rel="prev" href="cwiczenie-praktyczne---wersja-3.html">
+      
+      
+        <link rel="next" href="aplikacje-warstwowe.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>9. Cechy - Wprowadzenie do PHP7 na przykładach</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do PHP7 na przykładach";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-cechy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-header__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do PHP7 na przykładach
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. Cechy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-nav__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do PHP7 na przykładach
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-jezyka-php-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie do języka PHP 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="konfiguracja-srodowiska-pracy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Konfiguracja środowiska pracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="podstawy-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Podstawy PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersje-1-i-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ćwiczenie praktyczne – wersje 1 i 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klasy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Klasy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfejsy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfejsy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wyjatki-i-bledy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Wyjątki i błędy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ćwiczenie praktyczne – wersja 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Cechy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="cechy.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Cechy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-struktura-drzewa-skryptow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Struktura drzewa skryptów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-waczenie-cechy-do-klasy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Włączenie cechy do klasy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-wykorzystanie-tego-samego-wzorca-w-roznych-klasach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Wykorzystanie tego samego wzorca w różnych klasach
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-grupowanie-metod-w-trait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Grupowanie metod w trait
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-wielokrotne-dziedziczenie-za-pomoca-cechy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5. Wielokrotne dziedziczenie za pomocą cechy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96-uzycie-trait-zamiast-klasy-abstrakcyjnej" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6. Użycie trait zamiast klasy abstrakcyjnej
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#97-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacje-warstwowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacje warstwowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Ćwiczenie praktyczne – wersja 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="korzystanie-z-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Korzystanie z SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ćwiczenie praktyczne – wersja 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Ćwiczenie praktyczne – wersja 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ćwiczenie praktyczne – wersja 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funkcje-sieciowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Funkcje sieciowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uslugi-internetowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Usługi internetowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Ćwiczenie praktyczne – wersja 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Ćwiczenie praktyczne – wersja 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Ćwiczenie praktyczne – wersja 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="przetwarzanie-dokumentow-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Przetwarzanie dokumentów XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Ćwiczenie praktyczne – wersja 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Ćwiczenie praktyczne – wersja 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Ćwiczenie praktyczne – wersja 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc42690285" name="toc42690285" class="odt-bookmark-anchor"></span>
+<span id="toc42690671" name="toc42690671" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788212244347140" name="refheadingtoc788212244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689899" name="toc42689899" class="odt-bookmark-anchor"></span></p>
+<h1 id="9-cechy">9. <span style="color: #365f91">Cechy</span></h1>
+<p><strong>Trait</strong> to struktury analogiczne do klas. Nie można ich jednak instancjonować. Są one przeznaczone do włączania do klas. Włączenie <strong>Trait</strong> do klasy daje taki sam efekt, jakby skopiowano kod <strong>Trait</strong> do klasy. W <strong>Trait</strong> umieszcza się kod, który może być ponownie wykorzystany w wielu klasach.</p>
+<p><span id="toc42690286" name="toc42690286" class="odt-bookmark-anchor"></span>
+<span id="toc42690672" name="toc42690672" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788232244347140" name="refheadingtoc788232244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689900" name="toc42689900" class="odt-bookmark-anchor"></span></p>
+<h2 id="91-struktura-drzewa-skryptow">9.1. <span style="color: #4f81bd">Struktura drzewa skryptów</span></h2>
+<p><img src="images/1000000000000160000002D26E146949.png" width="105" height="217" style="width:2.79cm;height:5.733cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000160000002D26E146949.png" /></p>
+<p><span id="toc42690287" name="toc42690287" class="odt-bookmark-anchor"></span>
+<span id="toc42690673" name="toc42690673" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788252244347140" name="refheadingtoc788252244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689901" name="toc42689901" class="odt-bookmark-anchor"></span></p>
+<h2 id="92-waczenie-cechy-do-klasy">9.2. <span style="color: #4f81bd">Włączenie cechy do klasy</span></h2>
+<p>Skrypt <strong>[traits-01.php]</strong> pokazuje podstawowe wykorzystanie cechy w klasie:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class04<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$name</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// konstruktor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>__construct(string<span style="color:#008080"> </span><span style="color:#0000ff">$name</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;name</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$name<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>getName():<span style="color:#008080"> </span>string<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;name;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setName(<span style="font-weight:bold">string</span><span style="color:#008080"> </span><span style="color:#0000ff">$name</span>):<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;name</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$name<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">trait</span><span style="color:#008080"> </span>Trait04<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$name</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>getName():<span style="color:#008080"> </span>string<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;name;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setName(<span style="font-weight:bold">string</span><span style="color:#008080"> </span><span style="color:#0000ff">$name</span>):<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;name</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$name<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class05<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dołączenie cechy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait04;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// konstruktor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>__construct(string<span style="color:#008080"> </span><span style="color:#0000ff">$name</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;name</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$name<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test --------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class04</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class04(<span style="color:#008000">&quot;Tim&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class05</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class05(<span style="color:#008000">&quot;Burton&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$class04</span>-&gt;getName()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$class05</span>-&gt;getName()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// wyświetlanie obu klas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print_r(<span style="color:#0000ff">$class04</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print_r(<span style="color:#0000ff">$class05</span>);</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze do kodu</strong></p>
+<ul>
+  <li>wiersze 3–21: definicja klasy <b>[Class04] </b>z atrybutem, metodami get/set oraz konstruktorem;
+  </li>
+  <li>wiersze 23–36: przejmujemy kod z <b>pliku [Class04] </b>bez jego konstruktora i przenosimy go w całości do cechy <b>[Trait04]</b>. Nie przejmujemy konstruktora, ponieważ cechy nie można instancjonować;
+  </li>
+  <li>wiersz 23: to słowo kluczowe <b>[trait] </b>sprawia, że <b>[Trait04]</b> jest cechą, a nie klasą;
+  </li>
+  <li>wiersze 38–45: definiujemy klasę <b>[Class05]</b>, która przejmuje kod cechy <b>[Trait04] </b>(wiersz 40) i dodaje do niej konstruktor (wiersze 43–45), identyczny z konstruktorem klasy <b>[Class04], </b>aby umożliwić instancjonowanie tej klasy;
+  </li>
+  <li>wiersz 40: to słowo kluczowe <b>[use] </b>umożliwia włączenie cechy do klasy;
+  </li>
+  <li>wiersze 50–56: testy wykazują, że klasy <b>[Class04] </b>i <b>[Class05] </b>działają w ten sam sposób;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>Tim
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>Burton
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>Class04 Object
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>(
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>    [name:Class04:private] =&gt; Tim
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>)
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>Class05 Object
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>(
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>    [name:Class05:private] =&gt; Burton
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>)
+</code></pre></div></td></tr></table></div>
+<p>Wyniki z wierszy 3–10 pokazują, że klasy <strong>[Class04]</strong> i <strong>[Class05]</strong> mają tę samą zawartość;</p>
+<p><strong>Wniosek</strong></p>
+<p>Zastosowanie instrukcji <strong>[use Trait]</strong> w klasie jest równoważne z umieszczeniem kodu z <strong>[Trait]</strong> w tej klasie.</p>
+<p><span id="toc42690288" name="toc42690288" class="odt-bookmark-anchor"></span>
+<span id="toc42690674" name="toc42690674" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788272244347140" name="refheadingtoc788272244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689902" name="toc42689902" class="odt-bookmark-anchor"></span></p>
+<h2 id="93-wykorzystanie-tego-samego-wzorca-w-roznych-klasach">9.3. <span style="color: #4f81bd">Wykorzystanie tego samego wzorca w różnych klasach</span></h2>
+<p>Jedną z głównych zalet tej <strong>struktury</strong> wydaje się możliwość ponownego wykorzystania tego samego kodu (atrybutów i metod) w różnych klasach. Zobaczymy jednak, że ten sam cel można osiągnąć, korzystając z prostych klas.</p>
+<p>Współdzielenie klasy <em>trait</em> między klasami ilustruje poniższy skrypt <strong>[trait-02.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">trait</span><span style="color:#008080"> </span>Trait01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$id</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Trait01::doSomething… (<span style="color:#0000ff">$this-&gt;id</span>)\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// metoda [Trait01::doSomething] jest dostępna</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// w klasie pod nazwą [doSomethingInTrait]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>Trait01::doSomething<span style="color:#008080"> </span><span style="font-weight:bold">as</span><span style="color:#008080"> </span>doSomethingInTrait;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda właściwa dla tej klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// atrybut id</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;id<span style="color:#008080"> </span>+=<span style="color:#008080"> </span><span style="color:#000080">10</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;doSomethingInTrait();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomething\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait01;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda lokalna klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// atrybut id</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;id<span style="color:#008080"> </span>+=<span style="color:#008080"> </span><span style="color:#000080">10</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// użycie metody Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingElse\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test01 ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>test01():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span>-&gt;doSomethingElse();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test01</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;test01-----------------\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">test01();</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersze 3–10: element definiujący atrybut (wiersz 5) oraz metodę (wiersze 8–10).
+  </li>
+  <li>Cecha <b>[Trait01] </b>jest wstrzykiwana do dwóch klas: <b>[Class02] </b>(wiersze 14–32) oraz <b>[Class03] </b>(wiersze 34–46).
+  </li>
+  <li>wiersze 16–20: wstawienie klasy <b>[Trait01] </b>do klasy <b>[Class02]</b>;
+  </li>
+  <li>wiersz 19 ma na celu rozwiązanie konfliktu: klasy <b>[Trait01] </b>i <b>[Class02] </b>posiadają obie metodę o nazwie <b>[doSomething]</b>. Należy przewidzieć dwa przypadki:
+    <ul>
+      <li>metoda <b>[Class02::doSomething] </b>jest wywoływana spoza klasy. W tym przypadku metoda <b>[Class02::doSomething] </b>ma pierwszeństwo przed metodą <b>[Trait01::doSomething] </b>i to właśnie ona jest wywoływana;
+      </li>
+      <li>metoda <b>[Class02::doSomething] </b>jest wywoływana z wnętrza klasy. W tym przypadku dochodzi do konfliktu: interpreter PHP nie wie, którą metodę wywołać;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Wiersz 19 pozwala na zmianę nazwy metody <strong>[Trait01::doSomething] na [doSomethingInTrait]</strong>. W ten sposób wewnątrz klasy <strong>[Class02]</strong> będą używane następujące zapisy:</p>
+<ul>
+  <li><b>[doSomethingInTrait] </b>w celu wywołania metody <b>[Trait01::doSomething]</b>;
+  </li>
+  <li><b>[doSomething] </b>w celu wywołania metody <b>[Class02::doSomething]</b>;
+  </li>
+  <li>wiersze 25, 27: klasa <b>[Class02] </b>wykorzystuje atrybut i metodę klasy <b>[Trait01] </b>tak, jakby były one jej własnymi;
+  </li>
+  <li>wiersze 34–48: klasa <b>[Class03] </b>jest identyczna z klasą <b>[Class02]</b>. Włączenie klasy <b>[Trait01] </b>jest tutaj prostsze, ponieważ nie występuje konflikt między metodami klas <b>[Trait01] </b>i <b>[Class03]</b>;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>test01-----------------
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>Trait01::doSomething… (10)
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>Class02-&gt;doSomething
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>Trait01::doSomething… (10)
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>Class03-&gt;doSomethingElse
+</code></pre></div></td></tr></table></div>
+<p>Należy zwrócić uwagę, że cecha <strong>[Trait01]</strong> nie jest wspólna dla klas <strong>[Class02]</strong> i <strong>[Class03]</strong>. W ten sposóbatrybut <strong>[Trait01::i],</strong> poprzez włączenie <strong>[Trait01]</strong> do klas <strong>[Class02]</strong> i <strong>[Class03],</strong> staje się dwoma różnymi atrybutami: <strong>[Class02::i]</strong> i <strong>[Class03::i]</strong>. Pokazują to wiersze 2 i 4 wyników. Gdyby atrybut <strong>[Trait01::i]</strong> był wspólny dla klas <strong>[Class02]</strong> i <strong>[Class03]</strong>, w wierszu 4 pojawiłaby się liczba 20 zamiast 10.</p>
+<p>Skrypt <strong>[trait-03.php]</strong> pokazuje, że ten sam wynik można uzyskać, używając klasy zamiast cechy:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa zastępująca cechę</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$id</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// ustawianie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setId(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$id</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;id</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$id<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda pobierająca</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>getId():<span style="color:#008080"> </span>int<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;id;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class01::doSomething… (<span style="color:#0000ff">$this-&gt;id</span>)\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda ustawiająca</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setClass01(Class01<span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;class01</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$class01<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda specyficzna dla klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// zmiana atrybutu klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$id</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;getId();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$id</span> <span style="color:#000000">+=</span> <span style="color:#000080">10</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;setId(<span style="color:#0000ff">$id</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomething\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dołączenie klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda setter</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setClass01(Class01<span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;class01</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$class01<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda lokalna klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// zmiana atrybutu klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$id</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;getId();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$id</span> <span style="color:#000000">+=</span> <span style="color:#000080">10</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;setId(<span style="color:#0000ff">$id</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// użycie metody klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingElse\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test01 ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>test01():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dwa obiekty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// uzyskają dostęp do dwóch różnych instancji [Class01]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span>-&gt;setClass01(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class01());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span>-&gt;setClass01(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class01());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// weryfikacja</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span>-&gt;doSomethingElse();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test02 ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>test02():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wspólna instancja [Class01]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class01</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class01();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dwa obiekty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// uzyskają dostęp do tej samej instancji [Class01]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$class02<span style="color:#000000">-&gt;setClass01(</span>$class01<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$class03<span style="color:#000000">-&gt;setClass01(</span>$class01<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// weryfikacja</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class02</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$class03</span>-&gt;doSomethingElse();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test01</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;test01-----------------\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">test01();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test02</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;test02-----------------\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">test02();</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersze 4–23: klasa <b>[Class01] </b>zastępuje pozycję <b>[Trait01]</b>. Kod klasy <b>[Trait01] </b>został włączony do kodu klas <b>[Class02] </b>i <b>[Class03]</b>. W tym przypadku tak nie będzie. Odwołanie do kodu klasy <b>[Class01] </b>zostanie wstawione do klas <b>[Class02] </b>i <b> [Class03]</b>. W związku z tym atrybuty klasy <b>[Class01] </b>będą znajdować się poza kodem klas <b>[Class02] </b>i <b>[Class03]</b>. Ponieważ w tym przypadku atrybut <b>[id] </b>jest prywatny (wiersz 6), należy przewidzieć metodę pobierającą (wiersze 14–16) oraz metodę ustawiającą (wiersze 9–11). Jest to pierwsza różnica w stosunku do cechy: konieczne jest utworzenie kodu umożliwiającego dostęp do prywatnych atrybutów klasy. Można by zmienić widoczność atrybutu <b>[id] </b>na <b>[public]</b>, ale nigdy nie zaleca się tego robić. Korzystanie z metody ustawiającej (setter) w celu ustalenia wartości atrybutu pozwala na sprawdzenie jej poprawności;
+  </li>
+  <li>wiersz 27: dodanie w kodzie <b>[Class02] </b>odwołania do klasy <b>[Class01]</b>. Ponieważ ten atrybut jest prywatny, musimy utworzyć metodę ustawiającą (wiersze 30–32), aby go zainicjować;
+  </li>
+  <li>wiersze 37–41: przy każdym użyciu kodu klasy <b>[Class01] </b>musimy korzystać z atrybutu <b>[$this→class01]</b>;
+  </li>
+  <li>wiersze 48–69: klasa <b>[Class03] </b>jest klonem klasy <b>[Classe02]</b>, z tą różnicą, że jej metoda ma inną nazwę;
+  </li>
+  <li>wiersze 72–82: pierwszy test. Polega on na wstrzyknięciu do klas <b>[Class02] </b>i <b> [Class03] dwóch różnych instancji </b>klasy <b>[Class01] </b>(wiersze 77 i 78);
+  </li>
+  <li>wiersze 85–97: drugi test wprowadza do klas <b>[Class02] </b>i <b> [Class03] tę samą instancję </b>klasy <b>[Class01] </b>(wiersze 97, 92, 93);
+  </li>
+  <li>wiersze 100–101: wykonanie testu <b>[test01]</b>;
+  </li>
+  <li>wiersze 103–104: wykonanie testu <b>[test02]</b>;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>test01-----------------
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Class01::doSomething… (10)
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Class02-&gt;doSomething
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Class01::doSomething… (10)
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Class03-&gt;doSomethingElse
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>test02-----------------
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Class01::doSomething… (10)
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Class02-&gt;doSomething
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Class01::doSomething… (20)
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>Class03-&gt;doSomethingElse
+</code></pre></div></td></tr></table></div>
+<p><strong>Komentarz do wyników</strong></p>
+<ul>
+  <li>wiersze 2–5: uzyskujemy te same wyniki, co w przypadku elementu <b>[Trait01]</b>. Można zatem stwierdzić, że użycie cechy nie jest tutaj niezbędne, ale pozwala na skrócenie kodu, ponieważ nie ma potrzeby stosowania metod w celu uzyskania dostępu do atrybutów cechy: są one integralną częścią kodu, w którym cecha została wbudowana;
+  </li>
+  <li>wiersze 7–10: ponieważ w klasach <b>[Class02] </b>i <b>[Class03] </b>wstrzyknięto to samo odwołanie do <b>[Class01]</b>, atrybut <b>[Class01::id] </b>został współdzielony między obiema klasami. Dlatego w wierszu 9 wyników wyświetla się liczba 20 zamiast 10 z wykorzystaniem cechy. Można z tego wywnioskować, że jeśli atrybuty cechy mają być <b>współdzielone </b>między klasami, to cecha nie nadaje się do użycia i należy wówczas zastosować klasę;
+  </li>
+</ul>
+
+<p><span id="toc42690289" name="toc42690289" class="odt-bookmark-anchor"></span>
+<span id="toc42690675" name="toc42690675" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788292244347140" name="refheadingtoc788292244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689903" name="toc42689903" class="odt-bookmark-anchor"></span></p>
+<h2 id="94-grupowanie-metod-w-trait">9.4. <span style="color: #4f81bd">Grupowanie metod w trait</span></h2>
+<p><span style="color: #000000">W poprzednim przykładzie </span><strong><span style="color: #000000">trait </span></strong><span style="color: #000000">zawierał atrybuty i metody. Tutaj rozważamy przypadek, w którym zawiera on wyłącznie metody. W takim przypadku </span><strong><span style="color: #000000">trait </span></strong><span style="color: #000000">przypomina skupisko metod, które można następnie wykorzystać w różnych klasach. Ponieważ </span><strong><span style="color: #000000">trait </span></strong><span style="color: #000000">nie posiada tutaj żadnych atrybutów, rozważymy przypadek, w którym zgromadzone w nim metody działają wyłącznie na parametrach, które są im przekazywane. W rzeczywistości </span><span style="color: #000000">nie jest to obowiązkowe: trait może operować na atrybucie </span><strong><span style="color: #000000">[$this→attribut1]</span></strong><span style="color: #000000">, nie posiadając tego atrybutu. Wówczas to klasy korzystające z tego traitu muszą zapewnić atrybut </span><strong><span style="color: #000000">[$this→attribut1]</span></strong><span style="color: #000000">.</span></p>
+<p><span style="color: #000000">W przypadku, gdy </span><strong><span style="color: #000000">cecha </span></strong><span style="color: #000000">zawiera wyłącznie metody działające wyłącznie na przekazanych im parametrach, pokażemy, że </span><strong><span style="color: #000000">cechę</span></strong><span style="color: #000000"> tę można zastąpić </span><strong><span style="color: #000000">klasą </span></strong><span style="color: #000000">posiadającą te same metody co </span><strong><span style="color: #000000">cecha</span></strong><span style="color: #000000">, zadeklarowane jako statyczne.</span></p>
+<p><span style="color: #000000">Wykorzystanie cechy ilustruje skrypt </span><strong><span style="color: #000000">[trait-04.php], </span></strong><span style="color: #000000">który przejmuje </span><strong><span style="color: #000000">cechę </span></strong><span style="color: #000000">z poprzedniego przykładu, usuwając z niej wszystkie atrybuty:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">trait</span><span style="color:#008080"> </span>Trait01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda do udostępnienia</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Trait01::doSomething ….\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// metoda [Trait01::doSomething] jest dostępna</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// w klasie pod nazwą [doSomethingInTrait]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>Trait01::doSomething<span style="color:#008080"> </span><span style="font-weight:bold">as</span><span style="color:#008080"> </span>doSomethingInTrait;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;doSomethingInTrait();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomething\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait01;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda lokalna klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingElse\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02())-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03())-&gt;doSomethingElse();</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 3–10: cecha </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">nie ma już atrybutów;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 14–18: włączenie </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">do </span><b><span style="color: #000000">[Class02]</span></b><span style="color: #000000">. W wierszu 22 wykorzystywana jest metoda </span><b><span style="color: #000000">[Trait01]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 31: włączenie </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">do </span><b><span style="color: #000000">[Class03]</span></b><span style="color: #000000">. Metoda z </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">jest wykorzystywana w wierszu 36;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>Trait01::doSomething ….
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>Class02-&gt;doSomething
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>Trait01::doSomething ….
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>Class03-&gt;doSomethingElse
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">W tym przypadku funkcja </span><strong><span style="color: #000000">[Trait01] </span></strong><span style="color: #000000">może zostać z łatwością zastąpiona przez klasę. Pokazuje to poniższy skrypt </span><strong><span style="color: #000000">[trait-05.php]</span></strong><span style="color: #000000">:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">abstract<span style="color:#008080"> </span>class<span style="color:#008080"> </span>Class01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda statyczna do współdzielenia</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">static</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class01::doSomething ….\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>Class01::doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomething\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda lokalna klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołanie metody klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>Class01::doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie lokalne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingElse\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02())-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03())-&gt;doSomethingElse();</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 3–10: cecha </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">zostaje zastąpiona przez klasę abstrakcyjną </span><b><span style="color: #000000">[Class01], </span></b><span style="color: #000000">w której wszystkie metody są zadeklarowane jako statyczne. Klasa ta została zadeklarowana jako abstrakcyjna wyłącznie w celu uniemożliwienia jej </span><b><span style="color: #000000">instancjonowania</span></b><span style="color: #000000">. Chcielibyśmy również zapisać </span><b><span style="color: #000000">[final], </span></b><span style="color: #000000">aby uniemożliwić jej </span><b><span style="color: #000000">dziedziczenie, </span></b><span style="color: #000000">ale PHP 7 nie akceptuje przedrostka </span><b><span style="color: #000000">[final abstract] </span></b><span style="color: #000000">dla klasy. Można użyć jednego lub drugiego, ale nie obu;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 16: zamiast zapisać </span><b><span style="color: #000000">[$this→doSomethingInTrait]</span></b><span style="color: #000000">, zapisujemy teraz </span><b><span style="color: #000000">[Class01::doSomething]</span></b><span style="color: #000000">, tzn. wywołujemy metodę statyczną </span><b><span style="color: #000000">[doSomething] </span></b><span style="color: #000000">klasy </span><b><span style="color: #000000">[Class01]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 28: powtarzamy tę samą procedurę w klasie </span><b><span style="color: #000000">[Class03]</span></b><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span>
+<span class="normal"><a href="#__codelineno-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>Class01::doSomething ….
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>Class02-&gt;doSomething
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>Class01::doSomething ….
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>Class03-&gt;doSomethingElse
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">Otrzymujemy dokładnie ten sam wynik, co w przypadku cechy </span><strong><span style="color: #000000">[Trait01]</span></strong><span style="color: #000000">, co pokazuje, że można uniknąć korzystania z tej cechy. Stwierdzono, że metody cechy mogą operować na atrybucie </span><strong><span style="color: #000000">[$this→attribut1], </span></strong><span style="color: #000000">nawet jeśli sama cecha nie posiada tego atrybutu. W takim przypadku to klasy korzystające z tego cechy muszą zapewnić atrybut </span><strong><span style="color: #000000">[$this→attribut1]</span></strong><span style="color: #000000">. Jest to przypadek nietypowy: równie dobrze można „przenieść” atrybut </span><strong><span style="color: #000000">[$this→attribut1]</span></strong><span style="color: #000000">, który muszą posiadać klasy korzystające z cechy, do samej cechy. W ten sposób atrybut ten z konieczności stanie się częścią atrybutów klasy korzystającej z cechy.</span></p>
+<p><span id="toc42690290" name="toc42690290" class="odt-bookmark-anchor"></span>
+<span id="toc42690676" name="toc42690676" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788312244347140" name="refheadingtoc788312244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689904" name="toc42689904" class="odt-bookmark-anchor"></span></p>
+<h2 id="95-wielokrotne-dziedziczenie-za-pomoca-cechy">9.5. <span style="color: #4f81bd">Wielokrotne dziedziczenie za pomocą cechy</span></h2>
+<p><span style="color: #000000">W literaturze dotyczącej PHP często można przeczytać, że cecha umożliwia wielokrotne dziedziczenie: możliwość dziedziczenia przez jedną klasę po wielu klasach. Język C++ posiada tę możliwość, ale nie języki Java ani C#, które znają jedynie dziedziczenie pojedyncze. Pokażemy, że choć rzeczywiście użycie cechy w klasie pochodnej pozwala zaimplementować coś przypominającego wielokrotne dziedziczenie, to ten przypadek użycia można zrealizować również za pomocą zwykłych klas.</span></p>
+<p><span style="color: #000000">Skrypt </span><strong><span style="color: #000000">[trait-06.php] </span></strong><span style="color: #000000">wykorzystuje klasę pochodną i cechę:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">trait</span><span style="color:#008080"> </span>Trait01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>private<span style="color:#008080"> </span><span style="color:#0000ff">$i</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda do współdzielenia</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInTrait01()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Trait01::$i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;i++;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Trait01::doSomethingInTrait01… i=<span style="color:#0000ff">$this-&gt;i</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">protected</span><span style="color:#008080"> </span><span style="color:#0000ff">$j</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInClass02():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Class02::j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$this</span><span style="color:#000000">-&gt;j</span> <span style="color:#000000">+=</span> <span style="color:#000080">10</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomethingInClass02… j=<span style="color:#0000ff">$this-&gt;j</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa pochodna</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dziedziczy po Class02:j i Trait01::i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait01;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInClass03():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wykorzystanie metody z Trait01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;doSomethingInTrait01();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Trait01::i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$this</span><span style="color:#000000">-&gt;i</span> <span style="color:#000000">+=</span> <span style="color:#000080">100</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Class03::j (==Class02::j)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$this</span><span style="color:#000000">-&gt;j</span> <span style="color:#000000">+=</span> <span style="color:#000080">1000</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingInClass03… i=<span style="color:#0000ff">$this-&gt;i</span>, j=<span style="color:#0000ff">$this-&gt;j</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02())-&gt;doSomethingInClass02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03())-&gt;doSomethingInClass03();</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 3–15: powracamy do cechy </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">z atrybutem i metodą obsługującą ten atrybut;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 17–29: klasa </span><b><span style="color: #000000">[Class02]</span></b><span style="color: #000000">, która nie ma nic wspólnego z cechą </span><b><span style="color: #000000">[Trait01]</span></b><span style="color: #000000">. Nie korzysta z niej;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 19: zadeklarowano jedyny atrybut klasy </span><b><span style="color: #000000">[Class02] </span></b><span style="color: #000000">z widocznością </span><b><span style="color: #000000">[protected]</span></b><span style="color: #000000">, aby był on dostępny w klasach pochodnych;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 32: klasa </span><b><span style="color: #000000">[Class03] </span></b><span style="color: #000000">rozszerza klasę </span><b><span style="color: #000000">[Class02]</span></b><span style="color: #000000">. Ponadto zawiera cechę </span><b><span style="color: #000000">[Trait01] </span></b><span style="color: #000000">(wiersz 35). Wreszcie dziedziczy ona atrybuty i metody klasy </span><b><span style="color: #000000">[Class02] </span></b><span style="color: #000000">oraz zawiera atrybuty i metody klasy </span><b><span style="color: #000000">[Trait01]</span></b><span style="color: #000000">. Mamy więc do czynienia z czymś analogicznym do dziedziczenia wielokrotnego;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>Class02-&gt;doSomethingInClass02… j=10
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>Trait01::doSomethingInTrait01… i=1
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>Class03-&gt;doSomethingInClass03… i=101, j=1000
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">Podobnie jak w poprzednim przykładzie, pokażemy, że:</span></p>
+<ul>
+  <li><span style="color: #000000">cechę można zastąpić klasą;</span>
+  </li>
+  <li><span style="color: #000000">zamiast włączać cechę do klasy pochodnej, włączamy odwołanie do instancji tej klasy;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Skrypt </span><strong><span style="color: #000000">[trait-07.php] </span></strong><span style="color: #000000">wygląda następująco:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class01<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>protected<span style="color:#008080"> </span><span style="color:#0000ff">$i</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody getter i setter</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>public<span style="color:#008080"> </span>function<span style="color:#008080"> </span>getI():<span style="color:#008080"> </span>int<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;i;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setI(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span>):<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;i</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$i<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInClass01():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Class01::$i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;i++;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class01::doSomething in Class01… i=<span style="color:#0000ff">$this-&gt;i</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">protected</span><span style="color:#008080"> </span><span style="color:#0000ff">$j</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda specyficzna dla klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInClass02():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Class02::j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$this</span><span style="color:#000000">-&gt;j</span> <span style="color:#000000">+=</span> <span style="color:#000080">10</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class02-&gt;doSomethingInClass02… j=<span style="color:#0000ff">$this-&gt;j</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class03<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>Class02<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// włączenie Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// ustawianie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setClass01(Class01<span style="color:#008080"> </span><span style="color:#0000ff">$class01</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;class01</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$class01<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda lokalna klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingInClass03():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wykorzystanie metody klasy Class01</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;doSomethingInClass01();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// zmiana Class01::i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;getI();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$i</span> <span style="color:#000000">+=</span> <span style="color:#000080">100</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$this</span>-&gt;class01-&gt;setI(<span style="color:#0000ff">$i</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// modyfikacja Class03::j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">$this</span><span style="color:#000000">-&gt;j</span> <span style="color:#000000">+=</span> <span style="color:#000080">1000</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class03-&gt;doSomethingInClass03… i=<span style="color:#0000ff">$i</span>, j=<span style="color:#0000ff">$this-&gt;j</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test ----------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class01</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class01();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class02</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class03</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class03();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$class03<span style="color:#000000">-&gt;setClass01(</span>$class01<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class02</span>-&gt;doSomethingInClass02();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$class03</span>-&gt;doSomethingInClass03();</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 3–24: klasa </span><b><span style="color: #000000">[Class01] </span></b><span style="color: #000000">zastępuje cechę </span><b><span style="color: #000000">[Trait01]</span></b><span style="color: #000000">. Ponieważ klasa </span><b><span style="color: #000000">[Class01] </span></b><span style="color: #000000">zostanie włączona do klas poprzez odwołanie, przewidziano metody get / set dla atrybutu </span><b><span style="color: #000000">[$i]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 26–38: klasa </span><b><span style="color: #000000">[Classe02] </span></b><span style="color: #000000">pozostaje bez zmian;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 40: klasa </span><b><span style="color: #000000">[Class03] </span></b><span style="color: #000000">rozszerza klasę </span><b><span style="color: #000000">[Classe02]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 42: klasa </span><b><span style="color: #000000">[Classe01] </span></b><span style="color: #000000">jest włączona do </span><b><span style="color: #000000">klasy [Classe03] </span></b><span style="color: #000000">poprzez odwołanie;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 45–47: przewidziano klasę </span><i><span style="color: #000000">setter </span></i><span style="color: #000000">w celu zainicjowania odwołania do klasy </span><b><span style="color: #000000">[Classe01]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 50–61: metoda </span><b><span style="color: #000000">[doSomethingInClass03] </span></b><span style="color: #000000">wykonuje tę samą czynność co poprzednio, jednak przy użyciu bardziej złożonego kodu;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>Class02-&gt;doSomethingInClass02… j=10
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>Class01::doSomething in Class01… i=1
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>Class03-&gt;doSomethingInClass03… i=101, j=1000
+</code></pre></div></td></tr></table></div>
+<p><span style="color: #000000">Z tego przykładu można wywnioskować, że również w tym przypadku cecha nie jest niezbędna, ale należy przyznać, że pozwala ona na napisanie krótszego kodu w klasie pochodnej.</span></p>
+<p><span id="refheadingtoc1417873837603249" name="refheadingtoc1417873837603249" class="odt-bookmark-anchor"></span>
+<span id="toc42689905" name="toc42689905" class="odt-bookmark-anchor"></span>
+<span id="toc42690291" name="toc42690291" class="odt-bookmark-anchor"></span>
+<span id="toc42690677" name="toc42690677" class="odt-bookmark-anchor"></span>
+<span id="utiliseruntrait" name="utiliseruntrait" class="odt-bookmark-anchor"></span></p>
+<h2 id="96-uzycie-trait-zamiast-klasy-abstrakcyjnej">9.6. <span style="color: #4f81bd">Użycie trait zamiast klasy abstrakcyjnej</span></h2>
+<p>Często spotykamy się z następującym przypadkiem użycia: tworzymy dość ogólny interfejs <strong>I</strong>, który może dać początek wielu implementacjom. Implementacje te mają wspólny kod, ale różnią się innymi metodami. Ten przypadek użycia można zaimplementować na dwa sposoby:</p>
+<ol>
+  <li>tworzymy klasę <b>abstrakcyjną C</b>, która zawiera kod wspólny dla klas pochodnych. Klasa C implementuje interfejs I, ale niektóre metody, które muszą zostać zadeklarowane w klasach pochodnych, są w klasie C zadeklarowane jako abstrakcyjne, a zatem sama klasa C jest abstrakcyjna. Następnie tworzymy klasy C1 i C2, pochodne od klasy C, z których każda na swój sposób implementuje metody niezdefiniowane (abstrakcyjne) swojej klasy nadrzędnej C;
+  </li>
+  <li>tworzymy <b>cechę T </b>niemal identyczną z klasą abstrakcyjną C z poprzedniego rozwiązania. Cecha ta nie implementuje interfejsu I, ponieważ z punktu widzenia składni nie jest to możliwe.  Następnie tworzymy klasy C1 i C2, które implementują interfejs I i wykorzystują cechę T. Klasom tym pozostaje jedynie zaimplementować metody interfejsu I, które nie zostały zaimplementowane przez importowaną przez nie cechę T;
+  </li>
+</ol>
+
+<p>Oto przykład ilustrujący duże podobieństwo tych dwóch rozwiązań.</p>
+<p>Aplikacja 1 implementuje opisane wcześniej rozwiązanie 1 <strong>[trait-08.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">interface</span><span style="color:#008080"> </span>Interface1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">abstract</span><span style="color:#008080"> </span><span style="font-weight:bold">class</span><span style="color:#008080"> </span>AbstractClass<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>Interface1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybuty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">protected</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr1</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">11</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">protected</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr2</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">12</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr1()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr2()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr1(<span style="color:#0000ff">$attr1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr1</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr1<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr2(<span style="color:#0000ff">$attr2</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr2</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr2<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// zaimplementowana metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;AbstractClass::doSomething <span style="font-weight:bold">[$this-&gt;attr1,$this-&gt;attr2]</span>\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metoda niezrealizowana</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">abstract</span><span style="color:#008080"> </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa pochodna 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class1<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>AbstractClass<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr3</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">13</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr3()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr3;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr3(<span style="color:#0000ff">$attr3</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr3</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr3<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// implementacja doSomethingElse</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class1::doSomethingElse [$this-&gt;attr1,$this-&gt;attr2,$this-&gt;attr3]\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa pochodna 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class2<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>AbstractClass<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr4</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">14</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr4()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr4;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr4(<span style="color:#0000ff">$attr4</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr4</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr4<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// implementacja doSomethingElse</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class2::doSomethingElse [$this-&gt;attr1,$this-&gt;attr2,$this-&gt;attr4]\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// funkcja zewnętrzna</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>useInterfaceWith(Interface1<span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>):void{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$interface</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$interface</span>-&gt;doSomethingElse();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// testy</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">useInterfaceWith(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class1());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">useInterfaceWith(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class2());</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersze 3–8: <b>interfejs [Interface1] </b>posiada dwie metody;
+  </li>
+  <li>wiersze 10–41: <b>klasa abstrakcyjna [AbstractClass] </b>implementuje interfejs <b>[Interface1] </b>(wiersz 10). Posiada dwa atrybuty wraz z ich metodami pobierającymi i ustawiającymi (wiersze 12–32), implementuje metodę <b>[doSomething] </b>z interfejsu <b>[Interface1] </b>(wiersze 35–37) ale nie potrafi zaimplementować metody <b>[doSomethingElse]</b>. Metoda ta jest zatem zadeklarowana jako abstrakcyjna (wiersz 40). Klasa abstrakcyjna <b>[AbstractClass] </b>nie może być instancjonowana i aby mogła pełnić jakąkolwiek funkcję, musi być koniecznie pochodną;
+  </li>
+  <li>wiersze 44–63: klasa <b>Class1 </b>dziedziczy po klasie abstrakcyjnej <b>[AbstractClass]</b>, a zatem implementuje interfejs <b>[Interface1] </b>(wiersz 14). Nadaje ona treść metodzie <b>[doSomethingElse]</b>, której jej klasa nadrzędna nie zdefiniowała (wiersze 59–61). Dodaje również atrybut do atrybutów swojej klasy nadrzędnej (wiersze 46–56);
+  </li>
+  <li>wiersze 66–82: klasa <b>Class2 </b>rozszerza klasę abstrakcyjną <b>[AbstractClass]</b>, a tym samym implementuje interfejs <b>[Interface1] </b>(wiersz 66). Zawiera treść metody <b>[doSomethingElse]</b>, której jej klasa nadrzędna nie zdefiniowała (wiersze 80–82). Dodaje również atrybut do atrybutów swojej klasy nadrzędnej (wiersze 68–77);
+  </li>
+  <li>wiersze 87–90: funkcja <b>[useInterfaceWith] </b>przyjmuje jako parametr typ <b>[Interface1] </b>i wywołuje obie metody tego interfejsu;
+  </li>
+  <li>wiersze 93–94: funkcja <b>[useInterfaceWith]</b> jest wywoływana po raz pierwszy z typem <b>[Class1], </b>a po raz drugi z typem <b>[Class2]</b>. Jest to poprawne, ponieważ oba te typy implementują interfejs <b>[Interface1]</b>;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">AbstractClass::doSomething <span style="font-weight:bold">[11,12]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Class1::doSomethingElse <span style="font-weight:bold">[11,12,13]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">AbstractClass::doSomething <span style="font-weight:bold">[11,12]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Class2::doSomethingElse <span style="font-weight:bold">[11,12,14]</span></span></span>
+</code></pre></div>
+
+<p>Teraz wdrażamy rozwiązanie 2 za pomocą skryptu <strong>[trait-09.php]</strong>. Polega to na zastąpieniu klasy abstrakcyjnej cechą:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">interface</span><span style="color:#008080"> </span>Interface1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">trait</span><span style="color:#008080"> </span>Trait1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybuty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr1</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">11</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr2</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">12</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr1()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr2()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr1(<span style="color:#0000ff">$attr1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr1</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr1<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr2(<span style="color:#0000ff">$attr2</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr2</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr2<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// zaimplementowana metoda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomething():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Trait::doSomething [$this-&gt;attr1,$this-&gt;attr2]\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa pochodna 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class1<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>Interface1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// użycie cechy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr3</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">13</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr3()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr3;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr3(<span style="color:#0000ff">$attr3</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr3</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr3<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// implementacja doSomethingElse</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class1::doSomethingElse [$this-&gt;attr1,$this-&gt;attr2,$this-&gt;attr3]\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa pochodna 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Class2<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>Interface1<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wykorzystanie cechy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">use</span><span style="color:#008080"> </span>Trait1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// atrybut</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">private</span><span style="color:#008080"> </span><span style="color:#0000ff">$attr4</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="color:#000080">14</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>getAttr4()<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>-&gt;attr4;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>setAttr4(<span style="color:#0000ff">$attr4</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>$this<span style="color:#000000">-&gt;attr4</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span>$attr4<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$this</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// implementacja doSomethingElse</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>doSomethingElse():<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Class2::doSomethingElse [$this-&gt;attr1,$this-&gt;attr2,$this-&gt;attr4]\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// funkcja zewnętrzna wykorzystująca interfejs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>useInterfaceWith(Interface1<span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>):<span style="color:#008080"> </span>void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$interface</span>-&gt;doSomething();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$interface</span>-&gt;doSomethingElse();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// testy</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">useInterfaceWith(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class1());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">useInterfaceWith(<span style="font-weight:bold">new</span><span style="color:#008080"> </span>Class2());</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersze 3–8: interfejs <b>[Interface1] </b>nie uległ zmianie;
+  </li>
+  <li>wiersze 10–41: cecha <b>[Trait1] </b>zastępuje klasę abstrakcyjną <b>[AbstractClass] </b>z rozwiązania 1. Kod jest taki sam, z wyjątkiem następujących szczegółów:
+    <ul>
+      <li>wiersz 10: cecha <b>[Trait1] </b>nie implementuje interfejsu <b>[Interface1]</b>. Jest to niemożliwe pod względem składniowym;
+      </li>
+      <li>wiersze 12–13: atrybut widoczności <b>[protected] </b>wśród atrybutów klasy abstrakcyjnej <b>[AbstractClass] </b>zmienia się tutaj na <b>[private]</b>. Oba te atrybuty mają na celu zapewnienie klasom pochodnym bezpośredniego dostępu do atrybutów klasy nadrzędnej (protected) lub cechy (private) bez konieczności korzystania z metod getter i setter;
+      </li>
+      <li>cecha <b>[Trait1] </b>nie deklaruje metody abstrakcyjnej <b>[doSomethingElse]</b>;
+      </li>
+    </ul>
+  </li>
+  <li>wiersze 41–62: klasa <b>[Class1] </b>z rozwiązania 2 jest identyczna z klasą <b>[Class1] </b>z rozwiązania 1, z wyjątkiem następujących szczegółów:
+    <ul>
+      <li>wiersz 41: klasa <b>[Class1] </b>implementuje interfejs <b>[Interface1]</b>, podczas gdy w rozwiązaniu 1 rozszerzała klasę abstrakcyjną <b>[AbstractClass]</b>;
+      </li>
+      <li>wiersz 43: wykorzystuje cechę <b>[Trait1] </b>do implementacji części interfejsu;
+      </li>
+    </ul>
+  </li>
+  <li>wiersze 65–85: można tu sformułować te same uwagi, co w przypadku <b>klasy [Class1]</b>;
+  </li>
+  <li>wiersze 87–95: pozostała część kodu pozostaje bez zmian;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Trait::doSomething <span style="font-weight:bold">[11,12]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Class1::doSomethingElse <span style="font-weight:bold">[11,12,13]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Trait::doSomething <span style="font-weight:bold">[11,12]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Class2::doSomethingElse <span style="font-weight:bold">[11,12,14]</span></span></span>
+</code></pre></div>
+
+<p>Otrzymujemy rzeczywiście te same wyniki.</p>
+<p><span id="toc42690292" name="toc42690292" class="odt-bookmark-anchor"></span>
+<span id="toc42690678" name="toc42690678" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788332244347140" name="refheadingtoc788332244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689906" name="toc42689906" class="odt-bookmark-anchor"></span></p>
+<h2 id="97-conclusion">9.7. <span style="color: #4f81bd">Conclusion</span></h2>
+<p><span style="color: #000000">Z powyższych przykładów wynika, że nie jest jasne, w jakich sytuacjach zastosowanie linii przyniosłoby wyraźną korzyść. W naszych przykładach zawsze można się bez niej obejść, zastępując ją klasą. Wydaje się jednak, że jej użycie jest praktyczne w celu wyodrębnienia kodu między różnymi klasami pochodnymi, tak jakby ten kod należał do klasy nadrzędnej. Właśnie to zrobimy w kolejnym przykładzie.</span></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Udostępnianie na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

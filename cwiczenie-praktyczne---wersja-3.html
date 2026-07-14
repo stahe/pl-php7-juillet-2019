@@ -1,0 +1,2157 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do PHP7 na przykładach">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-php7-juillet-2019/cwiczenie-praktyczne---wersja-3.html">
+      
+      
+        <link rel="prev" href="wyjatki-i-bledy.html">
+      
+      
+        <link rel="next" href="cechy.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. Ćwiczenie praktyczne – wersja 3 - Wprowadzenie do PHP7 na przykładach</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do PHP7 na przykładach";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-cwiczenie-praktyczne-wersja-3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-header__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do PHP7 na przykładach
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. Ćwiczenie praktyczne – wersja 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-nav__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do PHP7 na przykładach
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-jezyka-php-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie do języka PHP 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="konfiguracja-srodowiska-pracy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Konfiguracja środowiska pracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="podstawy-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Podstawy PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersje-1-i-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ćwiczenie praktyczne – wersje 1 i 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klasy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Klasy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfejsy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfejsy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wyjatki-i-bledy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Wyjątki i błędy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ćwiczenie praktyczne – wersja 3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="cwiczenie-praktyczne---wersja-3.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ćwiczenie praktyczne – wersja 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-struktura-drzewa-skryptow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Struktura drzewa skryptów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-wyjatek-exceptionimpots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Wyjątek [ExceptionImpots]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-klasa-taxadmindata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Klasa [TaxAdminData]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-interfejs-interfaceimpots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Interfejs [InterfaceImpots]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-klasa-utilitaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. Klasa [Utilitaires]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-klasa-abstrakcyjna-abstractbaseimpots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6. Klasa abstrakcyjna [AbstractBaseImpots]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87-klasa-impotswithtaxadmindatainjsonfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7. Klasa [ImpotsWithTaxAdminDataInJsonFile]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#88-skrypt-mainphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8. Skrypt [main.php]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cechy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Cechy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacje-warstwowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacje warstwowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Ćwiczenie praktyczne – wersja 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="korzystanie-z-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Korzystanie z SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ćwiczenie praktyczne – wersja 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Ćwiczenie praktyczne – wersja 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ćwiczenie praktyczne – wersja 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funkcje-sieciowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Funkcje sieciowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uslugi-internetowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Usługi internetowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Ćwiczenie praktyczne – wersja 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Ćwiczenie praktyczne – wersja 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Ćwiczenie praktyczne – wersja 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="przetwarzanie-dokumentow-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Przetwarzanie dokumentów XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Ćwiczenie praktyczne – wersja 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Ćwiczenie praktyczne – wersja 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Ćwiczenie praktyczne – wersja 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading399101881943603" name="refheading399101881943603" class="odt-bookmark-anchor"></span>
+<span id="toc42689890" name="toc42689890" class="odt-bookmark-anchor"></span>
+<span id="toc42690276" name="toc42690276" class="odt-bookmark-anchor"></span>
+<span id="toc42690662" name="toc42690662" class="odt-bookmark-anchor"></span>
+<span id="exercicedapplication-" name="exercicedapplication-" class="odt-bookmark-anchor"></span></p>
+<h1 id="8-cwiczenie-praktyczne-wersja-3">8. <span style="color: #365f91">Ćwiczenie praktyczne – wersja 3</span></h1>
+<p>Wracamy do ćwiczenia omówionego wcześniej (punkty<a href="cwiczenie-praktyczne---wersje-1-i-2.html#refheading398861881943603"><u><span style="color: #0563c1"> 4.3</span></u></a> i<a href="cwiczenie-praktyczne---wersje-1-i-2.html#refheading398881881943603"><u><span style="color: #0563c1"> 4.4</span></u></a>), aby rozwiązać je za pomocą kodu PHP wykorzystującego klasę.</p>
+<p><span id="toc42690277" name="toc42690277" class="odt-bookmark-anchor"></span>
+<span id="toc42690663" name="toc42690663" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788112244347140" name="refheadingtoc788112244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689891" name="toc42689891" class="odt-bookmark-anchor"></span></p>
+<h2 id="81-struktura-drzewa-skryptow">8.1. <span style="color: #4f81bd">Struktura drzewa skryptów</span></h2>
+<p><img src="images/10000000000002490000021FB053AF72.png" width="205" height="189" style="width:5.42cm;height:5.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002490000021FB053AF72.png" /></p>
+<p><span id="refheadingtoc55583710956990" name="refheadingtoc55583710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689892" name="toc42689892" class="odt-bookmark-anchor"></span>
+<span id="toc42690278" name="toc42690278" class="odt-bookmark-anchor"></span>
+<span id="toc42690664" name="toc42690664" class="odt-bookmark-anchor"></span>
+<span id="lexceptionexceptionimpots" name="lexceptionexceptionimpots" class="odt-bookmark-anchor"></span></p>
+<h2 id="82-wyjatek-exceptionimpots">8.2. <span style="color: #4f81bd"><strong>Wyjątek</strong> [ExceptionImpots]</span></h2>
+<p>W wersji 03, gdy konstruktor lub metoda klasy napotka błąd, wygeneruje wyjątek typu <strong>[ExceptionImpots]</strong> o następującej treści:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1">// przestrzeń nazw</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="k">namespace</span> <span class="nx">Application</span><span class="p">;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="k">class</span> <span class="nc">ExceptionImpots</span> <span class="k">extends</span> <span class="nx">\RuntimeException</span> <span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>  <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$message</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$code</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>    <span class="k">parent</span><span class="o">::</span><span class="na">__construct</span><span class="p">(</span><span class="nv">$message</span><span class="p">,</span> <span class="nv">$code</span><span class="p">);</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>  <span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 4: klasa <b>[ExceptionImpots] </b>znajduje się w przestrzeni nazw <b>[Application]</b>;
+  </li>
+  <li>wiersz 6: klasa <b>[ExceptionImpots] </b>dziedziczy po klasie predefiniowanej w PHP <b>[RuntimeException]</b>;
+  </li>
+  <li>wiersz 8: konstruktor oczekuje dwóch parametrów:
+    <ul>
+      <li>$message: to komunikat o błędzie powiązany z wyjątkiem;
+      </li>
+      <li>$code: to kod błędu powiązany z wyjątkiem. Jeśli nie występuje, zostanie użyty kod 0;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="refheadingtoc55579710956990" name="refheadingtoc55579710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689893" name="toc42689893" class="odt-bookmark-anchor"></span>
+<span id="toc42690279" name="toc42690279" class="odt-bookmark-anchor"></span>
+<span id="toc42690665" name="toc42690665" class="odt-bookmark-anchor"></span>
+<span id="laclassetaxadmindata" name="laclassetaxadmindata" class="odt-bookmark-anchor"></span></p>
+<h2 id="83-klasa-taxadmindata">8.3. <span style="color: #4f81bd"><strong>Klasa</strong> [TaxAdminData]</span></h2>
+<p>W wersji 02 dane administracji podatkowej zostały zebrane:</p>
+<ul>
+  <li>najpierw w pliku jSON;
+  </li>
+  <li>następnie z tego pliku jSON do tablicy asocjacyjnej;
+  </li>
+</ul>
+
+<p>W wersji 03 dane administracji podatkowej nadal znajdują się w pliku <strong>[taxadmindata.json]</strong>, ale mają inne nazwy atrybutów:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;limites&quot;<span style="color:#000000">:</span> <span style="color:#000000">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        9964<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        27519<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        73779<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        156244<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#ff0000">0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">],</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;coeffR&quot;<span style="color:#000000">:</span> <span style="color:#000000">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#ff0000">0</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        0.14<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#ff0000">0.3</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        0.41<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        0.45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">],</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;coeffN&quot;<span style="color:#000000">:</span> <span style="color:#000000">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#ff0000">0</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        1394.96<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        5798<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        13913.69<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        20163.45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">],</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondQfDemiPart&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1551</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondRevenusCelibatairePourReduction&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">21037</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondRevenusCouplePourReduction&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">42074</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;valeurReducDemiPart&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">3797</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondDecoteCelibataire&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1196</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondDecoteCouple&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1970</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondImpotCouplePourDecote&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">2627</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;plafondImpotCelibatairePourDecote&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1595</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;abattementDixPourcentMax&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">12502</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &quot;abattementDixPourcentMin&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">437</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>W wersji 02 plik ten służył do zainicjowania tablicy asocjacyjnej. W wersji 03 plik ten zainicjuje następującą klasę <strong>[TaxAdminData]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class </span>TaxAdminData<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// przedziały podatkowe</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold">private </span><span style="color:#0000c0">$limites</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold">private </span><span style="color:#0000c0">$coeffR</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold">private </span><span style="color:#0000c0">$coeffN</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// stałe służące do obliczania podatku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondQfDemiPart<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondRevenusCelibatairePourReduction<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondRevenusCouplePourReduction<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$valeurReducDemiPart<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondDecoteCelibataire<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondDecoteCouple<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondImpotCouplePourDecote<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$plafondImpotCelibatairePourDecote<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$abattementDixPourcentMax<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$abattementDixPourcentMin<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// inicjalizacja</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> setFromJsonFile(<span style="font-weight:bold;color:#7f0055">string </span>$taxAdminDataFilename): <span style="color:#005032">TaxAdminData</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// pobieranie zawartości pliku danych podatkowych</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $fileContents = \<span style="font-style:italic">file_get_contents</span>($taxAdminDataFilename);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $erreur = <span style="font-weight:bold;color:#7f0055">FALSE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// błąd?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>(!$fileContents) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// odnotowuje się błąd</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $erreur = <span style="font-weight:bold;color:#7f0055">TRUE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      $message = </span>&quot;Le fichier des données <span style="font-weight:bold">[$taxAdminDataFilename]</span> n&#x27;existe pas&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>(!$erreur) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// pobieranie kodu jSON z pliku konfiguracyjnego do tablicy asocjacyjnej</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $arrayTaxAdminData = \<span style="font-style:italic">json_decode</span>($fileContents, <span style="font-weight:bold;color:#7f0055">true</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// błąd?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>($arrayTaxAdminData === <span style="font-weight:bold;color:#7f0055">FALSE</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// odnotowuje się błąd</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $erreur = <span style="font-weight:bold;color:#7f0055">TRUE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        $message = </span>&quot;Le fichier de données jSON <span style="font-weight:bold">[$taxAdminDataFilename]</span> n&#x27;a pu être exploité correctement&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// błąd?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>($erreur) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// rzucamy wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span>($message);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// inicjalizacja atrybutów klasy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">foreach </span>($arrayTaxAdminData <span style="font-weight:bold;color:#7f0055">as </span>$key =&gt; $value) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $this-&gt;$key = $value;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// sprawdzamy, czy wszystkie klucze zostały zainicjowane</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $arrayOfAttributes = \<span style="font-style:italic">get_object_vars</span>($this);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">foreach </span>($arrayOfAttributes <span style="font-weight:bold;color:#7f0055">as </span>$key =&gt; $value) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>(!<span style="font-weight:bold;color:#7f0055">isset</span>($this-&gt;$key)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;L&#x27;attribut <span style="font-weight:bold">[$key]</span> de <span style="font-weight:bold">[TaxAdminData]</span> n&#x27;a pas été initialisé&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// sprawdzanie, czy wszystkie wartości są liczbami rzeczywistymi</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">foreach </span>($this <span style="font-weight:bold;color:#7f0055">as </span>$key =&gt; $value) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// $value musi być liczbą rzeczywistą &gt;=0 lub tablicą liczb rzeczywistych &gt;=0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $result = $this-&gt;check($value);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// błąd?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>($result-&gt;<span style="color:#0000c0">erreur</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// rzucamy wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;La valeur de l&#x27;attribut <span style="font-weight:bold">[$key]</span> est invalide&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// zapisuje się wartość</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $this-&gt;$key = $result-&gt;<span style="color:#0000c0">value</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// zwracamy obiekt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> check($value): \<span style="color:#005032">stdClass</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$result;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> __toString() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ciąg JSON obiektu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>\json_encode(\get_object_vars($this), <span style="color:#0000c0">JSON_UNESCAPED_UNICODE</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// metody pobierające i ustawiające</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> getLimites() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this-&gt;<span style="color:#0000c0">limites</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> getCoeffR() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this-&gt;<span style="color:#0000c0">coeffR</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> setLimites($limites) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $this-&gt;<span style="color:#0000c0">limites</span> = $limites;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> setCoeffR($coeffR) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $this-&gt;<span style="color:#0000c0">coeffR</span> = $coeffR;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersze 6–20: atrybuty, które będą przechowywać atrybuty o tej samej nazwie z plików jSON i <b>[taxadmindata.json]</b>. Jest to ważna kwestia: atrybuty klasy <b>[TaxAdminData] </b>są <b>identyczne </b>z atrybutami plików jSON i <b>[taxadmindata.json]</b>. Ta cecha znacznie ułatwia pisanie kodu;
+  </li>
+  <li>klasa <b>[TaxAdminData] </b>nie posiada konstruktora. W PHP nie ma możliwości posiadania wielu konstruktorów. Zdefiniowanie jednego z nich uniemożliwia zatem zainicjowanie obiektu w inny sposób. W dalszej części nasze klasy nie będą miały konstruktora, ale kilka metod typu <b>[setFromQqChose]</b>, które pozwolą na ich inicjalizację na różne sposoby. Tworzenie obiektu typu <b>[TaxAdminData] </b>odbywa się zatem za pomocą wyrażenia:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(new TaxAdminData())→setFromQqChose(…)
+</code></pre></div>
+<ul>
+  <li>wiersz 23: metoda <b>[setFromJsonFile] </b>inicjuje atrybuty klasy, przypisując im wartości o tej samej nazwie z pliku <b>[$jsonFilename]</b>;
+  </li>
+  <li>wiersze 24–42: plik jSON jest wykorzystywany do utworzenia tablicy asocjacyjnej <b>[$arrayTaxAdminData]</b>. Kod ten pojawił się już wcześniej w skrypcie <b>[main.php] </b>z wersji 02;
+  </li>
+  <li>wiersze 44–47: jeśli podczas przetwarzania pliku jSON wystąpił błąd, generowany jest wyjątek. Zostanie on przekazany do głównego skryptu <b>[main.php]</b>;
+  </li>
+  <li>wiersze 48–51: inicjowane są atrybuty klasy. Wykorzystujemy tutaj fakt, że tablica asocjacyjna <b>[$arrayTaxAdminData] </b>oraz klasa <b>[TaxAdminData] </b>mają atrybuty o takich samych nazwach jak wartości pochodzące z pliku jSON;
+  </li>
+  <li>wiersze 53–57: sprawdzamy, czy wszystkie atrybuty klasy <b>[TaxAdminData] </b>zostały zainicjowane;
+  </li>
+  <li>wiersz 53: wyrażenie <b>[get_object_vars($this)] </b>zwraca tablicę asocjacyjną, której atrybuty są atrybutami obiektu <b>[$this]</b>, a zatem atrybutami klasy <b>[TaxAdminData]</b>. Należy tu pamiętać, że operacja inicjalizacji w wierszach 48–51 mogła dodać atrybuty do obiektu <b>[$this]</b>. Jeśli więc napiszemy:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    $this-&gt;x = &quot;1000&quot;;
+</code></pre></div>
+<p>to atrybut <strong>[x]</strong> zostanie dodany do obiektu <strong>[$this],</strong> nawet jeśli atrybut ten nie został zadeklarowany w klasie <strong>[TaxAdminData]</strong>. Pewne jest, że atrybuty z wierszy 6–20 rzeczywiście należą do obiektu <strong>[$this]</strong>, ale mogły nie zostać zainicjowane. Łatwo popełnić taki błąd – wystarczy pomylić nazwę atrybutu w pliku <strong>[taxadmindata.json]</strong>;</p>
+<ul>
+  <li>wiersze 54–57: przeglądamy wszystkie atrybuty obiektu <b>[$this] </b>i jeśli któryś z nich nie został zainicjowany, generujemy wyjątek;
+  </li>
+  <li>atrybut może zostać zainicjowany nieprawidłową wartością. W pliku PHP nie ma możliwości przypisania typu do atrybutów. Dlatego operacja:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$this→plafondQfDemiPart=’abcd’
+</code></pre></div>
+<p>jest możliwa, podczas gdy atrybut <strong>[$plafondQfDemiPart]</strong> powinien być typu rzeczywistego;</p>
+<ul>
+  <li>wiersze 59–71: sprawdza się, czy każdy z atrybutów klasy ma wartość liczbową typu realnego, dodatnią lub zerową. Zadanie to realizuje funkcja <b>[check] </b>w wierszu 76. Jej parametr <b>[$value] </b>jest albo pojedynczą wartością, albo tablicą wartości;
+  </li>
+  <li>wiersz 62: funkcja <b>[check] </b>zwraca obiekt typu <b>[\stdClass] </b>z dwoma atrybutami:
+    <ul>
+      <li><b>[erreur]</b>: przyjmuje wartość TRUE, jeśli wystąpił błąd, w przeciwnym razie przyjmuje wartość FALSE;
+      </li>
+      <li><b>[value]</b>: rzeczywista wartość liczbowa odpowiadająca parametrowi <b>[$value] </b>przekazanemu jako parametr, wiersz 62;
+      </li>
+    </ul>
+  </li>
+  <li>wiersz 64: sprawdzamy, czy weryfikacja zakończyła się powodzeniem, czy nie;
+  </li>
+  <li>wiersz 66: jeśli atrybut nie jest liczbą rzeczywistą dodatnią lub zerem, zgłaszamy wyjątek;
+  </li>
+  <li>wiersz 69: w przeciwnym razie zapisujemy jego wartość liczbową;
+  </li>
+  <li>wiersz 73: zwracamy obiekt <b>[$this] </b>jako wynik;
+  </li>
+</ul>
+
+<p>Funkcja <strong>[check]</strong> wygląda następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-bash">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> check($value): \<span style="color:#005032">stdClass</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// $value jest albo tablicą elementów, albo pojedynczym elementem</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// tworzy się tablicę</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>(!\<span style="font-style:italic">is_array</span>($value)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $tableau = <span style="font-weight:bold">[$value]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $tableau = $value;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// przekształca się tablicę elementów o nieznanym typie w tablicę liczb rzeczywistych</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $newTableau = [];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $result = <span style="font-weight:bold;color:#7f0055">new </span>\<span style="color:#005032">stdClass</span>();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// elementy tablicy muszą być dodatnimi liczbami dziesiętnymi lub zerami</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    $modèle = </span>&#x27;/^\s*(<span style="font-weight:bold">[+]</span>?)\s*(\d+\.\d*|\.\d+|\d+)\s*$/&#x27;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">for </span>($i = 0; $i &lt; <span style="font-style:italic">count</span>($tableau); $i ++) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>(<span style="font-style:italic">preg_match</span>($modèle, $tableau<span style="font-weight:bold">[$i]</span>)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// umieszczamy liczbę zmiennoprzecinkową w newTableau</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $newTableau[] = (float) $tableau[$i];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// odnotowuje się błąd</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $result-&gt;<span style="color:#0000c0">erreur</span> = <span style="font-weight:bold;color:#7f0055">TRUE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// kończymy</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#7f0055">return </span>$result;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// zwracamy wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $result-&gt;<span style="color:#0000c0">erreur</span> = <span style="font-weight:bold;color:#7f0055">FALSE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>(!\<span style="font-style:italic">is_array</span>($value)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// pojedyncza wartość</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $result-&gt;<span style="color:#0000c0">value</span> = $newTableau<span style="font-weight:bold">[0]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// lista wartości</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $result-&gt;<span style="color:#0000c0">value</span> = $newTableau;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$result;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 1: parametr <b>[$value] </b>jest albo tablicą, albo pojedynczym elementem. Ponadto nie znamy jego typu. Wartość pochodzi z pliku <b>[taxadmindata.json]</b>. W zależności od wartości zapisanych w tym pliku odczytane wartości mogą być liczbami całkowitymi, liczbami rzeczywistymi, ciągami znaków lub wartościami logicznymi. Na przykład:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;plafondQfDemiPart&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1551</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;plafondQfDemiPart&quot;<span style="color:#000000">:</span> <span style="color:#ff0000">1551.78</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;plafondQfDemiPart&quot;<span style="color:#000000">:</span> &quot;<span style="color:#ff0000">1551</span>&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;plafondQfDemiPart&quot;<span style="color:#000000">:</span> &quot;<span style="color:#ff0000">xx</span>&quot;<span style="color:#000000">,</span></span></span>
+</code></pre></div>
+
+<p>W przypadku 1 wartość jest typu <strong>[entier]</strong>, w przypadku 2 typu <strong>[réel]</strong>, w przypadku 3 ma typ <strong>[string]</strong> i może zostać przekonwertowana na liczbę, w przypadku 4  ma typ <strong>[string]</strong> i nie może zostać przekonwertowana na liczbę;</p>
+<ul>
+  <li>wiersze 4–8: tworzymy tablicę na podstawie parametru <b>[$value] </b>otrzymanego w wierszu 1;
+  </li>
+  <li>wiersz 10: tablica, którą wypełnimy liczbami rzeczywistymi;
+  </li>
+  <li>wiersz 11: wynikiem będzie obiekt typu <b>[\stdClass]</b>;
+  </li>
+  <li>wiersz 13: wyrażenie relacyjne określające liczbę rzeczywistą dodatnią lub zerową;
+  </li>
+  <li>wiersze 14–24: sprawdzamy, czy wszystkie elementy tablicy <b>[$tableau] </b>są liczbami rzeczywistymi dodatnimi lub zerowymi, a następnie wypełniamy tablicę <b>[$newTableau] </b>tymi elementami przekształconymi na typ <b>[float] </b>(wiersz 17);
+  </li>
+  <li>wiersze 18–23: gdy tylko wykryty zostanie element, który nie jest liczbą rzeczywistą dodatnią lub zerem, odnotowuje się błąd w wyniku i zwraca się ten wynik;
+  </li>
+  <li>wiersze 25–34: przypadek, w którym wszystkie elementy tablicy <b>[$tableau] </b>zostały uznane za poprawne;
+  </li>
+  <li>wiersz 32: zwracana wartość <b>[$result→value] </b>jest tablicą liczb rzeczywistych <b>[float] </b>lub pojedynczą liczbą rzeczywistą;
+  </li>
+</ul>
+
+<p>Funkcja <strong>[__toString]</strong> w wierszach 82–85 zwraca ciąg znaków jSON zawierający atrybuty i wartości obiektu <strong>[$this]</strong>.</p>
+<p>Wiersze 87–110: metody getter i setter klasy;</p>
+<p><strong>Uwaga</strong>: czasami pisanie wszystkich metod get/set dla klasy może być nieco uciążliwe, zwłaszcza gdy jest wiele atrybutów. NetBeans może automatycznie wygenerować te metody, a także konstruktor. W tym celu wystarczy podać atrybuty <strong>[1]</strong>:</p>
+<p><img src="images/10000000000007BA00000243E50398B4.png" width="593" height="173" style="width:15.7cm;height:4.59cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007BA00000243E50398B4.png" /></p>
+<ul>
+  <li>w <b>[2]</b>, kliknij prawym przyciskiem myszy w miejscu, w którym chcesz wstawić kod, a następnie wybierz opcję <b>[Insert Code]</b>;
+  </li>
+</ul>
+
+<p><img src="images/10000000000006930000031804EDF215.png" width="505" height="238" style="width:13.36cm;height:6.292cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006930000031804EDF215.png" /></p>
+<ul>
+  <li>na <b>[4]</b>, zaznacz, że chcesz wygenerować konstruktor;
+  </li>
+  <li>w <b>[5] </b>zaznacz wszystkie atrybuty: oznacza to, że chcesz, aby konstruktor miał parametr dla każdego z atrybutów;
+  </li>
+  <li>w <b>[6] </b>należy zastosować styl konstruktorów języka Java;
+  </li>
+  <li>w <b>[7] </b>należy zaznaczyć, że wyraźnie chcesz, aby przed konstruktorem znajdowało się słowo kluczowe <b>[public]</b>;
+  </li>
+  <li>w <b>[8] </b>zatwierdź;
+  </li>
+</ul>
+
+<p><img src="images/10000000000007AF000001DE4E4FF9EE.png" width="590" height="143" style="width:15.61cm;height:3.791cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007AF000001DE4E4FF9EE.png" /></p>
+<ul>
+  <li>w <b>[9] </b>program NetBeans wygenerował konstruktor. Nie był jednak w stanie określić typów parametrów, ponieważ ich nie zna. Dodaj je samodzielnie: <b>[10]</b>;
+  </li>
+</ul>
+
+<p>Aby wygenerować metody getter i setter, powtórz kroki 2–4, a w kroku 4 wybierz <strong>[Getter and Setter]</strong>:</p>
+<p><img src="images/100000000000066C000003539DFC9D5F.png" width="493" height="255" style="width:13.049cm;height:6.75cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000066C000003539DFC9D5F.png" /></p>
+<ul>
+  <li>w <b>[5] </b>należy zaznaczyć, że potrzebne są metody getter i setter dla każdego z atrybutów;
+  </li>
+  <li>w <b>[6] </b>należy wskazać, że chcesz, aby metody getter i setter były zgodne ze stylem stosowanym w Javie: setAttribut, getAttribut;
+  </li>
+  <li>w pliku <b>[7] </b>należy wskazać, że te metody getter i setter mają być publiczne;
+  </li>
+  <li>w pliku <b>[8] </b>zatwierdź zmiany;
+  </li>
+</ul>
+
+<p><img src="images/1000000000000723000003565E698006.png" width="548" height="256" style="width:14.499cm;height:6.78cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000723000003565E698006.png" /></p>
+<ul>
+  <li>w pliku <b>[9]</b>, metody getter i setter wygenerowane przez NetBeans;
+  </li>
+</ul>
+
+<p>Usuń te metody getter i setter i powtórz kroki 2–7.</p>
+<ul>
+  <li>w pliku <b>[8] </b>zaznacz opcję <b>[Fluent Setter]</b>, której wcześniej nie zaznaczyliśmy;
+  </li>
+</ul>
+
+<p>Otrzymany wynik jest następujący:</p>
+<p><img src="images/10000000000002F700000225008C90F4.png" width="228" height="165" style="width:6.02cm;height:4.36cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002F700000225008C90F4.png" /></p>
+<p>Każda metoda setter kończy się operacją <strong>[return $this]</strong>. Pozwala to zainicjować atrybuty w następujący sposób:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$data→setLimites($limites)→setCoeffR($coeffR)→setCoeffN($coeffN) ;
+</code></pre></div>
+<p>W rzeczywistości wartość <strong>[$data→setLimites($limites)]</strong> (wiersz 32 kodu) wynosi <strong>[$this]</strong>, a zatem w tym przypadku <strong>[$data]</strong>. Można zatem wywołać metodę <strong>[setCoeffR($coeffR)]</strong> tego obiektu i tak dalej, ponieważ ta metoda z kolei zwraca <strong>[$this]</strong> (wiersz 37 kodu). Taki sposób definiowania metod klasy, w wyniku którego metody, które nie powinny zwracać żadnej wartości, zwracają obiekt <strong>[$this],</strong> nazywa się pisaniem <strong>płynnym</strong>. Ułatwia to korzystanie z tych metod.</p>
+<p><span id="toc42690280" name="toc42690280" class="odt-bookmark-anchor"></span>
+<span id="toc42690666" name="toc42690666" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55581710956990" name="refheadingtoc55581710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689894" name="toc42689894" class="odt-bookmark-anchor"></span></p>
+<h2 id="84-interfejs-interfaceimpots">8.4. <span style="color: #4f81bd"><strong>Interfejs</strong> [InterfaceImpots]</span></h2>
+<p>Teraz definiujemy następujący interfejs <strong>[InterfaceImpots]</strong>: <strong>[InterfaceImpots.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// przestrzeń nazw</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">interface </span>InterfaceImpots<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// pobieranie danych dotyczących przedziałów podatkowych umożliwiających obliczenie podatku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// może wywołać wyjątek ExceptionImpots</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> getTaxAdminData(): <span style="color:#005032">TaxAdminData</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// interfejs potrafi obliczyć podatek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> calculerImpot(<span style="font-weight:bold;color:#7f0055">string </span>$marié, <span style="font-weight:bold;color:#7f0055">int </span>$enfants, <span style="font-weight:bold;color:#7f0055">int </span>$salaire): <span style="font-weight:bold;color:#7f0055">array</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// interfejs potrafi przetwarzać dane z plików tekstowych</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// $usersFilename: plik danych użytkownika zawierający stan cywilny, liczbę dzieci oraz roczne wynagrodzenie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// $resultsFilename: plik wyników zawierający stan cywilny, liczbę dzieci, roczne wynagrodzenie oraz kwotę podatku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// $errorsFilename: plik zawierający wykaz napotkanych błędów</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// może wywołać wyjątek ExceptionImpots</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> executeBatchImpots(<span style="font-weight:bold;color:#7f0055">string </span>$usersFileName, <span style="font-weight:bold;color:#7f0055">string </span>$resultsFileName, <span style="font-weight:bold;color:#7f0055">string </span>$errorsFileName): <span style="font-weight:bold;color:#7f0055">void</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 4: interfejs znajduje się w przestrzeni nazw <b>[Application]</b>;
+  </li>
+  <li>wiersz 6: interfejs umożliwiający obliczanie podatków;
+  </li>
+  <li>wiersz 10: metoda <b>[getTaxAdminData] </b>umożliwi pobranie danych z urzędu skarbowego do obiektu typu <b>[TaxAdminData]</b>, który właśnie przedstawiliśmy. Ponieważ dane te mogą znajdować się w pliku, bazie danych, a nawet w sieci, metoda <b>[getTaxAdminData] </b>może nie uzyskać danych. W takim przypadku wygeneruje wyjątek typu <b>[ExceptionImpots]</b>. Jest to standardowa metoda w programowaniu obiektowym służąca do zgłaszania błędu napotkanego w metodzie lub konstruktorze;
+  </li>
+  <li>wiersz 13: metoda <b>[calculerImpot] </b>pozwoli obliczyć podatek dla jednego użytkownika;
+  </li>
+  <li>wiersz 20: metoda <b>[executeBatchImpots] </b>służy do obliczania podatku dla wielu podatników:
+    <ul>
+      <li><b>[$usersFileName] </b>to nazwa pliku tekstowego zawierającego dane podatników;
+      </li>
+      <li><b>[$resultsFileName] </b>to nazwa pliku tekstowego zawierającego kwotę podatku dla tych podatników;
+      </li>
+      <li><b>[$errorsFileName] </b>to nazwa pliku tekstowego zawierającego błędy napotkane podczas przetwarzania tych plików;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Zawartość pliku tekstowego <strong>[$usersFileName]</strong> może wyglądać następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,55555</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,50000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,50000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,2,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,3<span style="font-weight:bold;color:#c9211e">x</span>,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,5,100000<span style="font-weight:bold;color:#c9211e">x</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,0,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,30000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,0,200000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,200000</span></span>
+</code></pre></div>
+
+<p>Należy zauważyć, że wiersze 5 i 7 zawierają błędne dane.</p>
+<p>Zawartość pliku tekstowego <strong>[$resultsFileName]</strong> będzie zatem następująca:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span>
+<span class="normal"><a href="#__codelineno-5-6">6</a></span>
+<span class="normal"><a href="#__codelineno-5-7">7</a></span>
+<span class="normal"><a href="#__codelineno-5-8">8</a></span>
+<span class="normal"><a href="#__codelineno-5-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:55555,&quot;impôt&quot;:2814,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.14}
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:50000,&quot;impôt&quot;:1384,&quot;surcôte&quot;:0,&quot;décôte&quot;:384,&quot;réduction&quot;:347,&quot;taux&quot;:0.14}
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:50000,&quot;impôt&quot;:0,&quot;surcôte&quot;:0,&quot;décôte&quot;:720,&quot;réduction&quot;:0,&quot;taux&quot;:0.14}
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:100000,&quot;impôt&quot;:19884,&quot;surcôte&quot;:4480,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:100000,&quot;impôt&quot;:9200,&quot;surcôte&quot;:2180,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.3}
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:0,&quot;salaire&quot;:100000,&quot;impôt&quot;:22986,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:30000,&quot;impôt&quot;:0,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0}
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:0,&quot;salaire&quot;:200000,&quot;impôt&quot;:64210,&quot;surcôte&quot;:7498,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.45}
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:200000,&quot;impôt&quot;:42842,&quot;surcôte&quot;:17283,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+</code></pre></div></td></tr></table></div>
+<p>a zawartość pliku tekstowego <strong>[$errorsFileName]</strong> będzie następująca:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>la ligne 5 du fichier taxpayersdata.txt est erronée
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>la ligne 7 du fichier taxpayersdata.txt est erronée
+</code></pre></div></td></tr></table></div>
+<p><span id="refheadingtoc55585710956990" name="refheadingtoc55585710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689895" name="toc42689895" class="odt-bookmark-anchor"></span>
+<span id="toc42690281" name="toc42690281" class="odt-bookmark-anchor"></span>
+<span id="toc42690667" name="toc42690667" class="odt-bookmark-anchor"></span>
+<span id="laclasseutilitaires" name="laclasseutilitaires" class="odt-bookmark-anchor"></span></p>
+<h2 id="85-klasa-utilitaires">8.5. <span style="color: #4f81bd"><strong>Klasa</strong> [Utilitaires]</span></h2>
+<p>Ponadto definiujemy klasę <strong>[Utilitaires]</strong> w pliku <strong>[Utilitaires.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// przestrzeń nazw</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// klasa funkcji pomocniczych</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">abstract class <span style="color:#005032">Utilitaires</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008040">public </span>static function<span style="color:#000000"> </span><span style="font-style:italic;color:#000000">cutNewLinechar</span><span style="color:#000000">(</span>string <span style="color:#000000">$ligne): </span>string <span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// usuwamy znacznik końca linii z $ligne, jeśli istnieje</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $longueur = strlen($ligne);  // długość wiersza</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">while </span>(<span style="font-style:italic">substr</span>($ligne, $longueur - 1, 1) == <span style="color:#0000c0">&quot;\n&quot; </span>or <span style="font-style:italic">substr</span>($ligne, $longueur - 1, 1) == <span style="color:#0000c0">&quot;\r&quot;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $ligne = <span style="font-style:italic">substr</span>($ligne, 0, $longueur - 1);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $longueur--;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// koniec – zwracamy wiersz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return</span>($ligne);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 4: klasa <b>[Utilitaires] </b>jest również umieszczona w przestrzeni nazw <b>[Exemples]</b>;
+  </li>
+  <li>wiersz 9: metoda <b>[cutNewLinechar] </b>usuwa ewentualny znak końca linii z tekstu przekazanego jej jako parametr. Zwraca w ten sposób utworzony nowy wiersz. Należy zauważyć, że jest to metoda <b>statyczna</b>, co oznacza, że będzie wywoływana w postaci <b>[Utilitaires::cutNewLineChar]</b>;
+  </li>
+</ul>
+
+<p><span id="refheadingtoc55587710956990" name="refheadingtoc55587710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689896" name="toc42689896" class="odt-bookmark-anchor"></span>
+<span id="toc42690282" name="toc42690282" class="odt-bookmark-anchor"></span>
+<span id="toc42690668" name="toc42690668" class="odt-bookmark-anchor"></span>
+<span id="laclasseabstraite" name="laclasseabstraite" class="odt-bookmark-anchor"></span></p>
+<h2 id="86-klasa-abstrakcyjna-abstractbaseimpots">8.6. <span style="color: #4f81bd"><strong>Klasa abstrakcyjna</strong> [AbstractBaseImpots]</span></h2>
+<p>Interfejs <strong>[InterfaceImpots]</strong> zostanie zaimplementowany przez następującą klasę abstrakcyjną <strong>[AbstractBaseImpots]</strong>: <strong>[AbstractBaseImpots.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// przestrzeń nazw</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// definicja klasy abstrakcyjnej AbstractBaseImpots</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">abstract class </span>AbstractBaseImpots<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">implements </span>InterfaceImpots<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// dane urzędu skarbowego</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$taxAdminData<span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">NULL</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// dane niezbędne do obliczenia podatku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#7f0055">abstract function</span> getTaxAdminData(): <span style="color:#005032">TaxAdminData</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// obliczenie podatku</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> calculerImpot(<span style="font-weight:bold;color:#7f0055">string </span>$marié, <span style="font-weight:bold;color:#7f0055">int </span>$enfants, <span style="font-weight:bold;color:#7f0055">int </span>$salaire): <span style="font-weight:bold;color:#7f0055">array </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// $marié: tak, nie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// $enfants: liczba dzieci</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// $salaire: roczne wynagrodzenie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// $this-&gt;taxAdminData: dane z urzędu skarbowego</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#557f5f">//</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// sprawdzamy, czy posiadamy dane z urzędu skarbowego</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>($this-&gt;<span style="color:#0000c0">taxAdminData</span> === <span style="font-weight:bold;color:#7f0055">NULL</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $this-&gt;<span style="color:#0000c0">taxAdminData</span> = $this-&gt;getTaxAdminData();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// obliczenie podatku z uwzględnieniem dzieci</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $result1 = $this-&gt;calculerImpot2($marié, $enfants, $salaire);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $impot1 = $result1<span style="font-weight:bold">[&quot;impôt&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// obliczenie podatku bez uwzględnienia dzieci</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>($enfants != 0) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $result2 = $this-&gt;calculerImpot2($marié, 0, $salaire);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $impot2 = $result2<span style="font-weight:bold">[&quot;impôt&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// zastosowanie limitu ilorazu rodzinnego</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $plafonDemiPart = $this-&gt;<span style="color:#0000c0">taxAdminData</span>-&gt;getPlafondQfDemiPart();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>($enfants &lt; 3) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// $PLAFOND_QF_DEMI_PART euro na pierwsze dwoje dzieci</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $impot2 = $impot2 - $enfants * $plafonDemiPart;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// $PLAFOND_QF_DEMI_PART euro na pierwsze dwoje dzieci, dwukrotnie więcej na kolejne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $impot2 = $impot2 - 2 * $plafonDemiPart - ($enfants - 2) * 2 * $plafonDemiPart;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $impot2 = $impot1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $result2 = $result1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// bierzemy wyższy podatek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">if </span>($impot1 &gt; $impot2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $impot = $impot1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $taux = $result1<span style="font-weight:bold">[&quot;taux&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $surcôte = $result1<span style="font-weight:bold">[&quot;surcôte&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $surcôte = $impot2 - $impot1 + $result2<span style="font-weight:bold">[&quot;surcôte&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $impot = $impot2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $taux = $result2<span style="font-weight:bold">[&quot;taux&quot;]</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// obliczenie ewentualnej ulgi</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $décôte = $this-&gt;getDecôte($marié, $salaire, $impot);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $impot -= $décôte;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// obliczenie ewentualnej ulgi podatkowej</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $réduction = $this-&gt;getRéduction($marié, $salaire, $enfants, $impot);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $impot -= $réduction;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f0055">return </span>[&quot;impôt&quot; =&gt; floor($impot), &quot;surcôte&quot; =&gt; $surcôte, &quot;décôte&quot; =&gt; $décôte, &quot;réduction&quot; =&gt; $réduction, &quot;taux&quot; =&gt; $taux];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> calculerImpot2(<span style="font-weight:bold;color:#7f0055">string </span>$marié, <span style="font-weight:bold;color:#7f0055">int </span>$enfants, <span style="font-weight:bold;color:#7f0055">float </span>$salaire): <span style="font-weight:bold;color:#7f0055">array </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f0055">return </span>[&quot;impôt&quot; =&gt; $impôt, &quot;surcôte&quot; =&gt; $surcôte, &quot;taux&quot; =&gt; $coeffR[$i]];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// revenuImposable=wynagrodzenieRoczne-ulga</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// ulga ma dolną i górną granicę</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> getRevenuImposable(<span style="font-weight:bold;color:#7f0055">float </span>$salaire): <span style="font-weight:bold;color:#7f0055">float </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span><span style="font-style:italic">floor</span>($revenuImposable);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// oblicza ewentualną obniżkę</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> getDecôte(<span style="font-weight:bold;color:#7f0055">string </span>$marié, <span style="font-weight:bold;color:#7f0055">float </span>$salaire, <span style="font-weight:bold;color:#7f0055">float </span>$impots): <span style="font-weight:bold;color:#7f0055">float </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span><span style="font-style:italic">ceil</span>($décôte);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// oblicza ewentualną redukcję</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">private </span><span style="font-weight:bold;color:#7f0055">function</span> getRéduction(<span style="font-weight:bold;color:#7f0055">string </span>$marié, <span style="font-weight:bold;color:#7f0055">float </span>$salaire, <span style="font-weight:bold;color:#7f0055">int </span>$enfants, <span style="font-weight:bold;color:#7f0055">float </span>$impots): <span style="font-weight:bold;color:#7f0055">float </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wynik</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span><span style="font-style:italic">ceil</span>($réduction);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> executeBatchImpots(<span style="font-weight:bold;color:#7f0055">string </span>$usersFileName, <span style="font-weight:bold;color:#7f0055">string </span>$resultsFileName, <span style="font-weight:bold;color:#7f0055">string </span>$errorsFileName): <span style="font-weight:bold;color:#7f0055">void </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    …</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 4: klasa <b>[AbstractBaseImpots] </b>będzie znajdować się w przestrzeni nazw <b>[Application], </b>podobnie jak pozostałe elementy tworzonej aplikacji;
+  </li>
+  <li>wiersz 7: klasa <b>[AbstractBaseImpots] </b>implementuje interfejs <b>[InterfaceImpots]</b>;
+  </li>
+  <li>wiersz 9: dane urzędu skarbowego zostaną umieszczone w atrybucie <b>[$taxAdminData];</b>
+  </li>
+  <li>wiersz 12: implementacja metody <b>[getTaxAdminData] </b>z interfejsu. Nie wiemy jeszcze, jak zdefiniować tę metodę: w <a href="cwiczenie-praktyczne---wersje-1-i-2.html#version2"><u><span style="color: #0563c1">poprzednim akapicie</span></u></a> widzieliśmy przykład, w którym dane z urzędu skarbowego zostały pobrane z pliku jSON. Zobaczymy jeszcze jeden przypadek, w którym dane będą pobierane z bazy danych. Zadaniem klas pochodnych będzie zdefiniowanie treści metody <b>[getTaxAdminData]</b>. Oba poprzednie przypadki doprowadzą do powstania dwóch klas pochodnych. Metoda <b>[getTaxAdminData] </b>jest zatem zadeklarowana jako abstrakcyjna, co automatycznie sprawia, że sama klasa staje się abstrakcyjna (wiersz 7);
+  </li>
+  <li>wiersze 15–64: funkcja obliczania podatku, którą znamy już z akapitów <a href="cwiczenie-praktyczne---wersje-1-i-2.html#version1"><u><span style="color: #0563c1">link</span></u></a> i <a href="cwiczenie-praktyczne---wersje-1-i-2.html#version2"><u><span style="color: #0563c1">link</span></u></a>; 
+  </li>
+  <li>wersja 02 umieszczała dane urzędu skarbowego w tablicy asocjacyjnej <b>[$taxAdminData]</b>. Wersja 03 umieszcza je w atrybucie <b>[$this→taxAdminData]</b>. Pierwszą różnicą między tymi dwoma rozwiązaniami jest różnica w widoczności danych podatkowych:
+    <ul>
+      <li>w wersji 02 tablica asocjacyjna <b>[$taxAdminData] </b>nie miała widoczności globalnej. Była zatem przekazywana jako parametr do wszystkich funkcji obliczających podatek;
+      </li>
+      <li>w wersji 03 atrybut <b>[$this→taxAdminData] </b>ma widoczność globalną dla wszystkich metod klasy. Nie jest więc przekazywany jako parametr do wszystkich funkcji obliczających podatek;
+      </li>
+    </ul>
+  </li>
+  <li>druga różnica wynika z faktu, że w wersji 03 funkcje zostały zastąpione metodami klasy. Każde wywołanie metody odbywa się teraz za pomocą wyrażenia <b>[$this→getMéthode(…)] </b>(wiersze 27, 31, 57, 60);
+  </li>
+  <li>trzecią różnicą jest to, że gdy metoda <b>[calculerImpot] </b>rozpoczyna działanie, nie wie, czy potrzebny jej atrybut <b>[private $taxAdminData] </b>został zainicjowany. Konstruktor klasy bowiem go nie inicjuje. Zadaniem metody <b>[calculerImpot]</b> jest zatem zainicjowanie go za pomocą metody <b>[getTaxAdminData] </b>z wiersza 12. Odbywa się to w wierszach 23–25;
+  </li>
+  <li>poza tymi różnicami metody obliczania podatku pozostają takie same jak w poprzednich wersjach;
+  </li>
+</ul>
+
+<p>Funkcja <strong>[executeBatchImpots]</strong> wygląda następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-bash">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> executeBatchImpots(<span style="font-weight:bold;color:#7f0055">string </span>$usersFileName, <span style="font-weight:bold;color:#7f0055">string </span>$resultsFileName, <span style="font-weight:bold;color:#7f0055">string </span>$errorsFileName): <span style="font-weight:bold;color:#7f0055">void </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// podczas pracy z plikami może wystąpić sporo błędów</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">try </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// błędy podczas otwierania pliku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $errors = <span style="font-style:italic">fopen</span>($errorsFileName, <span style="color:#0000c0">&quot;w&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>(!$errors) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;Impossible de créer le fichier des erreurs <span style="font-weight:bold">[$errorsFileName]</span>&quot;<span style="color:#000000">, 10);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// otwieranie pliku wyników</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $results = <span style="font-style:italic">fopen</span>($resultsFileName, <span style="color:#0000c0">&quot;w&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>(!$results) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;Impossible de créer le fichier des résultats <span style="font-weight:bold">[$resultsFileName]</span>&quot;<span style="color:#000000">, 11);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// odczyt danych użytkownika</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// każdy wiersz ma następujący format: stan cywilny, liczba dzieci, roczne wynagrodzenie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $data = <span style="font-style:italic">fopen</span>($usersFileName, <span style="color:#0000c0">&quot;r&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>(!$data) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;Impossible d&#x27;ouvrir en lecture les déclarations des contribuables <span style="font-weight:bold">[$usersFileName]</span>&quot;<span style="color:#000000">, 12);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// przetwarzamy bieżący wiersz z pliku danych użytkownika</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// która ma postać: stan cywilny, liczba dzieci, roczne wynagrodzenie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $num = 1;         // numer bieżącego wiersza</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      $nbErreurs = 0;   // liczba napotkanych błędów</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">while </span>($ligne = <span style="font-style:italic">fgets</span>($data, 100)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#557f5f">// debug</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//  print „wiersz nr ” . ($i + 1) . „: ” . $ligne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// usuwamy ewentualny znak końca linii</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $ligne = <span style="color:#005032">Utilitaires</span>::<span style="font-style:italic">cutNewLineChar</span>($ligne);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// pobieramy 3 pola: żona:dzieci:wynagrodzenie, które tworzą $ligne</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#7f0055">list</span>($marié, $enfants, $salaire) = <span style="font-style:italic">explode</span>(<span style="color:#0000c0">&quot;,&quot;</span>, $ligne);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// sprawdzamy je</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// stan cywilny musi wynosić „tak” lub „nie”</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $marié = <span style="font-style:italic">trim</span>(<span style="font-style:italic">strtolower</span>($marié));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $erreur = ($marié !== <span style="color:#0000c0">&quot;oui&quot; </span>and $marié !== <span style="color:#0000c0">&quot;non&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#7f0055">if </span>(!$erreur) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// liczba dzieci musi być liczbą całkowitą</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          $enfants = <span style="font-style:italic">trim</span>($enfants);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="font-weight:bold;color:#7f0055">if </span>(!<span style="font-style:italic">preg_match</span>(<span style="color:#0000c0">&quot;/^\s*\d+\s*$/&quot;</span>, $enfants)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            $erreur = <span style="font-weight:bold;color:#7f0055">TRUE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            $enfants = (int) $enfants;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#7f0055">if </span>(!$erreur) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// wynagrodzenie jest liczbą całkowitą bez centów euro</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          $salaire = <span style="font-style:italic">trim</span>($salaire);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="font-weight:bold;color:#7f0055">if </span>(!<span style="font-style:italic">preg_match</span>(<span style="color:#0000c0">&quot;/^\s*\d+\s*$/&quot;</span>, $salaire)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            $erreur = <span style="font-weight:bold;color:#7f0055">TRUE</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            $salaire = (int) $salaire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// błąd?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#7f0055">if </span>($erreur) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          </span><span style="font-style:italic;color:#000000">fputs</span><span style="color:#000000">($errors, </span>&quot;la ligne <span style="font-weight:bold">[$num]</span> du fichier <span style="font-weight:bold">[$usersFileName]</span> est erronée\n&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          $nbErreurs++;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        } <span style="font-weight:bold;color:#7f0055">else </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// obliczamy podatek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          $result = $this-&gt;calculerImpot($marié, (int) $enfants, (int) $salaire);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// wynik zapisuje się w pliku wyników</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          $result = [&quot;marié&quot; =&gt; $marié, &quot;enfants&quot; =&gt; $enfants, &quot;salaire&quot; =&gt; $salaire] + $result;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="font-style:italic">fputs</span>($results, \<span style="font-style:italic">json_encode</span>($result, <span style="font-style:italic;color:#0000c0">JSON_UNESCAPED_UNICODE</span>) . <span style="color:#0000c0">&quot;\n&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// następny wiersz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        $num++;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// czy są błędy?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">if </span>($nbErreurs &gt; 0) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#005032">ExceptionImpots</span><span style="color:#000000">(</span>&quot;Il y a eu des erreurs&quot;<span style="color:#000000">, 15);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(</span>ExceptionImpots<span style="color:#000000"> $ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// ponownie generuje się wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-weight:bold;color:#7f0055">throw </span>$ex;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span>finally <span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// zamyka się wszystkie pliki</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-style:italic">fclose</span>($data);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-style:italic">fclose</span>($results);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="font-style:italic">fclose</span>($errors);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze do kodu</strong></p>
+<ul>
+  <li>wiersz 1: funkcja przyjmuje trzy parametry:
+    <ul>
+      <li><b>[$usersFileName]</b>: nazwa pliku tekstowego zawierającego dane podatników. Każdy wiersz tekstu zawiera dane jednego podatnika w następującej formie: stan cywilny (tak / nie), liczba dzieci, roczne wynagrodzenie:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>oui,2,55555
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>oui,2,50000
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>(ciąg dalszy)
+    <ul>
+      <li><b>[$resultsFileName]</b>: nazwa pliku tekstowego, który będzie zawierał wyniki. Każdy wiersz tekstu będzie miał następującą postać:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:50000,&quot;impôt&quot;:1384,&quot;surcôte&quot;:0,&quot;décôte&quot;:384,&quot;réduction&quot;:347,&quot;taux&quot;:0.14}
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:50000,&quot;impôt&quot;:0,&quot;surcôte&quot;:0,&quot;décôte&quot;:720,&quot;réduction&quot;:0,&quot;taux&quot;:0.14}
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>(ciąg dalszy)
+    <ul>
+      <li><b>[$errorsFileName]</b>: nazwa pliku tekstowego zawierającego błędy:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">la ligne <span style="font-weight:bold">[5]</span> du fichier <span style="font-weight:bold">[taxpayersdata.txt]</span> est erronée</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">la ligne <span style="font-weight:bold">[7]</span> du fichier <span style="font-weight:bold">[taxpayersdata.txt]</span> est erronée</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 3: ponieważ niektóre operacje mogą wywołać wyjątek, cały kod metody jest otoczony blokiem try / catch / finally;
+  </li>
+  <li>wiersze 3–19: otwierane są trzy pliki. Wyjątek jest zgłaszany, gdy tylko otwarcie pliku nie powiedzie się;
+  </li>
+  <li>wiersz 24: wiersze pliku <b>[$data] </b>są odczytywane pojedynczo, po maksymalnie 100 znaków (wszystkie wiersze mają mniej niż 100 znaków);
+  </li>
+  <li>wiersz 28: używana jest metoda statyczna <b>[Utilitaires::cutNewLineChar] </b>w celu usunięcia ewentualnego znaku końca wiersza;
+  </li>
+  <li>wiersz 30: pobierane są trzy elementy z odczytanego wiersza;
+  </li>
+  <li>wiersze 33–52: sprawdzana jest poprawność trzech elementów. W tym przypadku nie zgłaszamy wyjątku w razie wystąpienia błędu, lecz zapisujemy komunikat o nim w pliku tekstowym <b>[$errors] </b>(wiersz 55);
+  </li>
+  <li>wiersz 59: jeśli odczytany wiersz jest prawidłowy, przeprowadzane jest obliczenie podatku. Wynik otrzymujemy w postaci tablicy asocjacyjnej <b>[&quot;impôt&quot; =&gt; floor($impot), &quot;surcôte&quot; =&gt; $surcôte, &quot;décôte&quot; =&gt; $décôte, &quot;réduction&quot; =&gt; $réduction, &quot;taux&quot; =&gt; $taux]</b>;
+  </li>
+  <li>wiersz 61: do uzyskanego wyniku dodaje się klucze <b>[marié, enfants, salaire]</b>;
+  </li>
+  <li>wiersz 61: wynik jest zapisywany w pliku tekstowym <b>[$results] </b>w postaci ciągu znaków jSON odpowiadającego uzyskanym wynikom;
+  </li>
+  <li>wiersze 68–70: po zakończeniu przetwarzania pliku <b>[$data] </b>sprawdzana jest liczba napotkanych błędnych wierszy. Jeśli jest co najmniej jeden, generowany jest wyjątek;
+  </li>
+  <li>wiersze 71–74: przechwytuje się wyjątek, który mógł zostać wygenerowany przez kod, i natychmiast go ponownie generuje (wiersz 73). Celem tego zabiegu jest umożliwienie umieszczenia klauzuli <b>[finally] </b>w wierszach 74–79: niezależnie od tego, w jaki sposób zakończy się wykonywanie kodu metody, wszystkie trzy pliki, które mogły zostać otwarte przez ten kod, zostaną zamknięte. Zamknięcie pliku, który nie został otwarty, nie powoduje błędu;
+  </li>
+</ul>
+
+<p><span id="toc42690283" name="toc42690283" class="odt-bookmark-anchor"></span>
+<span id="toc42690669" name="toc42690669" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788132244347140" name="refheadingtoc788132244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689897" name="toc42689897" class="odt-bookmark-anchor"></span></p>
+<h2 id="87-klasa-impotswithtaxadmindatainjsonfile">8.7. <span style="color: #4f81bd"><strong>Klasa</strong> [ImpotsWithTaxAdminDataInJsonFile]</span></h2>
+<p>Klasa abstrakcyjna <strong>[AbstractBaseImpots]</strong> nie implementuje metody <strong>[getTaxAdminData]</strong> z interfejsu <strong>[InterfaceImpots]</strong>. Musimy zatem zdefiniować ją w klasie pochodnej. Robimy to w następującej klasie pochodnej <strong>[ImpotsWithTaxAdminDataInJsonFile]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// przestrzeń nazw</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// definicja klasy ImpotsWithDataInArrays</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class </span>ImpotsWithTaxAdminDataInJsonFile<span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">extends </span>AbstractBaseImpots<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// atrybut typu Data</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#008040">private </span>$taxAdminData<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// konstruktor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> __construct(<span style="font-weight:bold;color:#7f0055">string </span>$jsonFileName) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// inicjuje się $this-&gt;taxAdminData na podstawie pliku jSON</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    $this-&gt;<span style="color:#0000c0">taxAdminData</span> = (<span style="font-weight:bold;color:#7f0055">new </span><span style="color:#005032">TaxAdminData</span>())-&gt;setFromJsonFile($jsonFileName);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// zwraca dane umożliwiające obliczenie podatku</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#008040">public </span><span style="font-weight:bold;color:#7f0055">function</span> <span style="background-color:#d4d4d4">getTaxAdminData</span>(): <span style="color:#005032">TaxAdminData</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// zwraca atrybut [$this-&gt;taxAdminData]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold;color:#7f0055">return </span>$this-&gt;<span style="color:#0000c0">taxAdminData</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 7: klasa <b>[ImpotsWithTaxAdminDataInJsonFile] </b>rozszerza klasę abstrakcyjną <b>[AbstractBaseImpots]</b>. Będzie musiała zdefiniować metodę <b>[getTaxAdminData]</b>, której jej klasa nadrzędna nie zdefiniowała;
+  </li>
+  <li>wiersz 9: atrybut <b>[$taxAdminData] </b>będzie zawierał dane urzędu skarbowego;
+  </li>
+  <li>wiersze 12–15: konstruktor otrzymuje jako jedyny parametr nazwę pliku jSON zawierającego dane podatkowe;
+  </li>
+  <li>wiersz 14: tworzony jest obiekt typu <b>[TaxAdminData]</b>, a następnie jest on inicjowany. Operacja ta może wywołać wyjątek typu <b>[ExceptionImpots]</b>. Wyjątek ten zostanie przekazany do głównego skryptu <b>[main.php]</b>;
+  </li>
+  <li>wiersze 18–20: nadajemy treść metodzie <b>[getTaxAdminData]</b>, której klasa nadrzędna nie zdefiniowała. W tym przypadku wystarczy, aby atrybut <b>[$this-&gt;taxAdminData]</b> został zainicjowany przez konstruktor;
+  </li>
+</ul>
+
+<p><span id="toc42690284" name="toc42690284" class="odt-bookmark-anchor"></span>
+<span id="toc42690670" name="toc42690670" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc614822007114397" name="refheadingtoc614822007114397" class="odt-bookmark-anchor"></span>
+<span id="toc42689898" name="toc42689898" class="odt-bookmark-anchor"></span></p>
+<h2 id="88-skrypt-mainphp">8.8. <span style="color: #4f81bd"><strong>Skrypt</strong> [main.php]</span></h2>
+<p>Klasy i interfejs te są wykorzystywane przez następujący skrypt <strong>[main.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ścisłe przestrzeganie zadeklarowanych typów parametrów funkcji</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">declare</span>(strict_types = 1);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// przestrzeń nazw</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">namespace </span>Application;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// dołączanie interfejsów i klas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&#x27;/InterfaceImpots.php&#x27;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&quot;/TaxAdminData.php&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&#x27;/ExceptionImpots.php&#x27;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&#x27;/Utilitaires.php&#x27;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&#x27;/AbstractBaseImpots.php&#x27;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">require_once </span><span style="font-style:italic">__DIR__</span><span style="color:#000000"> . </span>&quot;/ImpotsWithTaxAdminDataInJsonFile.php&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// test -----------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// definicja stałych</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic">TAXPAYERSDATA_FILENAME</span><span style="color:#000000"> = </span>&quot;taxpayersdata.txt&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic">RESULTS_FILENAME</span><span style="color:#000000"> = </span>&quot;resultats.txt&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic">ERRORS_FILENAME</span><span style="color:#000000"> = </span>&quot;errors.txt&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">const</span><span style="color:#000000"> </span><span style="font-style:italic">TAXADMINDATA_FILENAME</span><span style="color:#000000"> = </span>&quot;taxadmindata.json&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try <span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// tworzymy obiekt ImpotsWithTaxAdminDataInJsonFile</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $impots = </span><span style="font-weight:bold;color:#7f0055">new </span>ImpotsWithTaxAdminDataInJsonFile<span style="color:#000000">(</span><span style="font-style:italic;color:#0000c0">TAXADMINDATA_FILENAME</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// uruchamianie procesu przetwarzania podatków</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  $impots-&gt;executeBatchImpots(</span>TAXPAYERSDATA_FILENAME<span style="color:#000000">, </span>RESULTS_FILENAME<span style="color:#000000">, </span>ERRORS_FILENAME<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">} </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(</span>ExceptionImpots<span style="color:#000000"> $ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// wyświetlanie błędu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#7f0055">print </span>$ex-&gt;getMessage() . <span style="color:#0000c0">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// koniec</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">print </span>&quot;Terminé\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">exit<span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p><strong>Komentarze</strong></p>
+<ul>
+  <li>wiersz 4: wymusza się ścisłe przestrzeganie typów parametrów funkcji;
+  </li>
+  <li>wiersz 7: skrypt <b>[main.php] </b>jest również umieszczony w przestrzeni nazw <b>[Application]</b>;
+  </li>
+  <li>wiersze 10–15: informujemy interpreter PHP, gdzie znajdują się klasy i interfejsy wykorzystywane przez skrypt. Należy zauważyć, że w tym miejscu nie użyliśmy instrukcji <i>use </i>do zadeklarowania pełnych nazw klas wykorzystywanych przez skrypt. Jest to bowiem zbędne, ponieważ skrypt i klasy znajdują się w tej samej przestrzeni nazw <b>[Application]</b>;
+  </li>
+  <li>wiersze 18–22: nazwy plików tekstowych wykorzystywanych w skrypcie;
+  </li>
+  <li>wiersze 24–29: tworzony jest obiekt <b>[ImpotsWithTaxAdminDataInJsonFile] </b>i obsługiwane są ewentualne wyjątki;
+  </li>
+  <li>wiersz 28: wywoływana jest metoda <b>[executeBatchImpots]</b>, która obliczy podatki dla wszystkich podatników z pliku <b>[TAXPAYERSDATA_FILENAME]</b>. Wyniki zostaną zapisane w pliku <b>[RESULTS_FILENAME], </b>a ewentualne błędy w pliku <b>[ERRORS_FILENAME]</b>;
+  </li>
+  <li>wiersze 29–32: w przypadku błędu nieusuwalnego wyświetlany jest komunikat o błędzie;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<p>Wraz z plikiem podatników <strong>[taxpayersdata.txt]</strong> następuje:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,55555</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,50000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,50000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,2,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,3<span style="font-weight:bold;color:#c9211e">x</span>,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,5,100000<span style="font-weight:bold;color:#c9211e">x</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,0,100000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,2,30000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">non,0,200000</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">oui,3,200000</span></span>
+</code></pre></div>
+
+<p>otrzymujemy następujący plik błędów <strong>[errors.txt]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">la ligne <span style="font-weight:bold">[5]</span> du fichier <span style="font-weight:bold">[taxpayersdata.txt]</span> est erronée</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">la ligne <span style="font-weight:bold">[7]</span> du fichier <span style="font-weight:bold">[taxpayersdata.txt]</span> est erronée</span></span>
+</code></pre></div>
+
+<p>oraz plik wyników o nazwie <strong>[resultats.txt]</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span>
+<span class="normal"><a href="#__codelineno-9-7">7</a></span>
+<span class="normal"><a href="#__codelineno-9-8">8</a></span>
+<span class="normal"><a href="#__codelineno-9-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:55555,&quot;impôt&quot;:2814,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.14}
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:50000,&quot;impôt&quot;:1384,&quot;surcôte&quot;:0,&quot;décôte&quot;:384,&quot;réduction&quot;:347,&quot;taux&quot;:0.14}
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:50000,&quot;impôt&quot;:0,&quot;surcôte&quot;:0,&quot;décôte&quot;:720,&quot;réduction&quot;:0,&quot;taux&quot;:0.14}
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:100000,&quot;impôt&quot;:19884,&quot;surcôte&quot;:4480,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:100000,&quot;impôt&quot;:9200,&quot;surcôte&quot;:2180,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.3}
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:0,&quot;salaire&quot;:100000,&quot;impôt&quot;:22986,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:2,&quot;salaire&quot;:30000,&quot;impôt&quot;:0,&quot;surcôte&quot;:0,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0}
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>{&quot;marié&quot;:&quot;non&quot;,&quot;enfants&quot;:0,&quot;salaire&quot;:200000,&quot;impôt&quot;:64210,&quot;surcôte&quot;:7498,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.45}
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a>{&quot;marié&quot;:&quot;oui&quot;,&quot;enfants&quot;:3,&quot;salaire&quot;:200000,&quot;impôt&quot;:42842,&quot;surcôte&quot;:17283,&quot;décôte&quot;:0,&quot;réduction&quot;:0,&quot;taux&quot;:0.41}
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Udostępnianie na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2009 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do PHP7 na przykładach">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-php7-juillet-2019/wyjatki-i-bledy.html">
+      
+      
+        <link rel="prev" href="interfejsy.html">
+      
+      
+        <link rel="next" href="cwiczenie-praktyczne---wersja-3.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Wyjątki i błędy - Wprowadzenie do PHP7 na przykładach</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do PHP7 na przykładach";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-wyjatki-i-bedy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-header__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do PHP7 na przykładach
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Wyjątki i błędy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do PHP7 na przykładach" class="md-nav__button md-logo" aria-label="Wprowadzenie do PHP7 na przykładach" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do PHP7 na przykładach
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-jezyka-php-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie do języka PHP 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="konfiguracja-srodowiska-pracy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Konfiguracja środowiska pracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="podstawy-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Podstawy PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersje-1-i-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ćwiczenie praktyczne – wersje 1 i 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klasy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Klasy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfejsy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfejsy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Wyjątki i błędy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="wyjatki-i-bledy.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Wyjątki i błędy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-struktura-drzewa-skryptow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Struktura drzewa skryptów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-interfejs-throwable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Interfejs [\Throwable]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-wyjatki-zdefiniowane-w-php-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Wyjątki zdefiniowane w PHP 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-bedy-zdefiniowane-w-bibliotece-php-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Błędy zdefiniowane w bibliotece PHP 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-przykad-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Przykład 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-obsuga-wyjatkow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Obsługa wyjątków
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-parametry-klauzuli-catch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Parametry klauzuli [catch]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78-klauzula-finally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. Klauzula [finally]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#79-tworzenie-wasnych-klas-wyjatkow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9. Tworzenie własnych klas wyjątków
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#710-ponowne-wywoanie-wyjatku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.10. Ponowne wywołanie wyjątku
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#711-wykorzystanie-stosu-wyjatkow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.11. Wykorzystanie stosu wyjątków
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ćwiczenie praktyczne – wersja 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cechy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Cechy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacje-warstwowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacje warstwowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Ćwiczenie praktyczne – wersja 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="korzystanie-z-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Korzystanie z SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Ćwiczenie praktyczne – wersja 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Ćwiczenie praktyczne – wersja 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Ćwiczenie praktyczne – wersja 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funkcje-sieciowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Funkcje sieciowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uslugi-internetowe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Usługi internetowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Ćwiczenie praktyczne – wersja 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Ćwiczenie praktyczne – wersja 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Ćwiczenie praktyczne – wersja 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="przetwarzanie-dokumentow-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Przetwarzanie dokumentów XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Ćwiczenie praktyczne – wersja 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Ćwiczenie praktyczne – wersja 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cwiczenie-praktyczne---wersja-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Ćwiczenie praktyczne – wersja 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc42690264" name="toc42690264" class="odt-bookmark-anchor"></span>
+<span id="toc42690650" name="toc42690650" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55563710956990" name="refheadingtoc55563710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689878" name="toc42689878" class="odt-bookmark-anchor"></span></p>
+<h1 id="7-wyjatki-i-bedy">7. <span style="color: #365f91">Wyjątki i błędy</span></h1>
+<p>Gdy metoda klasy napotka błąd nieodwracalny (nieistniejący plik, brak połączenia z bazą danych, brak połączenia sieciowego), nie wyświetla ona błędu na konsoli (plik, baza danych), lecz <strong>generuje wyjątek</strong>. Wszystkie wyjątki dziedziczą po klasie <strong>[\Exception]</strong>. Oprócz wyjątków wewnętrzne działanie klasy PHP generuje również błędy, których klasą bazową jest klasa <strong>[\Error]</strong>. Obie klasy implementują interfejs PHP <strong>[\Throwable]</strong>.</p>
+<p><span id="toc42690265" name="toc42690265" class="odt-bookmark-anchor"></span>
+<span id="toc42690651" name="toc42690651" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc787972244347140" name="refheadingtoc787972244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689879" name="toc42689879" class="odt-bookmark-anchor"></span></p>
+<h2 id="71-struktura-drzewa-skryptow">7.1. <span style="color: #4f81bd">Struktura drzewa skryptów</span></h2>
+<p><img src="images/1000000000000182000001F53C2F7898.png" width="135" height="175" style="width:3.572cm;height:4.643cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000182000001F53C2F7898.png" /></p>
+<p><span id="toc42690266" name="toc42690266" class="odt-bookmark-anchor"></span>
+<span id="toc42690652" name="toc42690652" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55565710956990" name="refheadingtoc55565710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689880" name="toc42689880" class="odt-bookmark-anchor"></span></p>
+<h2 id="72-interfejs-throwable">7.2. <span style="color: #4f81bd"><strong>Interfejs</strong> [\Throwable]</span></h2>
+<p>Interfejs <strong>[\Throwable]</strong> ma następujący wygląd:</p>
+<p><img src="images/10000000000003B60000030A9D5E70DD.png" width="285" height="234" style="width:7.541cm;height:6.181cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B60000030A9D5E70DD.png" /></p>
+<p>Rola metod interfejsu jest następująca:</p>
+<p><img src="images/1000000000000624000001A276916377.png" width="472" height="125" style="width:12.48cm;height:3.32cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000624000001A276916377.png" /></p>
+<p><span id="toc42690267" name="toc42690267" class="odt-bookmark-anchor"></span>
+<span id="toc42690653" name="toc42690653" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55567710956990" name="refheadingtoc55567710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689881" name="toc42689881" class="odt-bookmark-anchor"></span></p>
+<h2 id="73-wyjatki-zdefiniowane-w-php-7">7.3. <span style="color: #4f81bd">Wyjątki zdefiniowane w PHP 7</span></h2>
+<p>PHP 7 definiują kilka klas wyjątków:</p>
+<p><img src="images/1000000000000699000003EB5A5396D7.png" width="591" height="351" style="width:15.64cm;height:9.29cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000699000003EB5A5396D7.png" /></p>
+<ul>
+  <li>w <b>[1] </b>wyjątki zdefiniowane w PHP;
+  </li>
+  <li>W <b>bibliotece [2] </b>wyjątki z biblioteki SPL (Standardowa biblioteka PHP) z PHP 7. Biblioteka SPL stanowi zbiór klas i interfejsów przeznaczonych do rozwiązywania problemów, z którymi często borykają się programiści.
+  </li>
+</ul>
+
+<p><span id="toc42690268" name="toc42690268" class="odt-bookmark-anchor"></span>
+<span id="toc42690654" name="toc42690654" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55569710956990" name="refheadingtoc55569710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689882" name="toc42689882" class="odt-bookmark-anchor"></span></p>
+<h2 id="74-bedy-zdefiniowane-w-bibliotece-php-7">7.4. <span style="color: #4f81bd">Błędy zdefiniowane w bibliotece PHP 7</span></h2>
+<p>PHP 7 definiuje kilka klas błędów:</p>
+<p><img src="images/10000000000001B60000023C194A52DA.png" width="153" height="200" style="width:4.06cm;height:5.3cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B60000023C194A52DA.png" /></p>
+<p>Klasa <strong>[\Error]</strong> jest klasą nadrzędną wszystkich błędów zdefiniowanych w PHP. Klasa <strong>[ErrorException]</strong> umożliwia umieszczenie instancji klasy <strong>[\Error]</strong> w instancji klasy <strong>[\Exception]</strong>. Pozwala to na ujednolicenie obsługi błędów poprzez przetwarzanie wyłącznie wyjątków.</p>
+<p><span id="toc42690269" name="toc42690269" class="odt-bookmark-anchor"></span>
+<span id="toc42690655" name="toc42690655" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55571710956990" name="refheadingtoc55571710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689883" name="toc42689883" class="odt-bookmark-anchor"></span></p>
+<h2 id="75-przykad-1">7.5. <span style="color: #4f81bd">Przykład 1</span></h2>
+<p>Pierwszy przykład <strong>[exceptions-01.php]</strong> przedstawia zarówno błędy PHP, jak i wyjątek:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// wyświetlenie wszystkich błędów</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;error_reporting&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000000">E_ALL);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;display_errors&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span>&quot;on&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// kod --------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$var<span style="color:#000000">=[];</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// nieznany klucz</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$var</span>[&quot;abcd&quot;];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// dzielenie przez zero</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$var<span style="color:#000000">=</span><span style="color:#000080">7</span><span style="color:#000000">/</span><span style="color:#000080">0</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">var_dump(<span style="color:#0000ff">$var</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// tablica o stałych granicach</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$array</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>\SplFixedArray(<span style="color:#000080">5</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$array<span style="font-weight:bold;color:#000000">[1]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$array<span style="font-weight:bold;color:#000000">[4]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#008000">&quot;foo&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// indeks poza granicami</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$array<span style="font-weight:bold;color:#000000">[5]</span><span style="color:#000000">=</span><span style="color:#000080">8</span><span style="color:#000000">;</span></span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersz 4: funkcja PHP otrzymuje polecenie zgłaszania wszystkich błędów. Drugim parametrem jest żądany poziom błędów:</span>
+  </li>
+</ul>
+
+<p><img src="images/10000000000007CB0000039244FC96F3.png" width="598" height="274" style="width:15.829cm;height:7.25cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007CB0000039244FC96F3.png" /></p>
+<p><img src="images/10000000000007CB000002E0AB3A90C4.png" width="598" height="221" style="width:15.829cm;height:5.84cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007CB000002E0AB3A90C4.png" /></p>
+<ul>
+  <li><span style="color: #000000">wiersz 5: żądamy wyświetlenia błędów na konsoli;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 9: następuje próba dostępu do nieistniejącego elementu tablicy </span><b><span style="color: #000000">[$var]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 11: wykonano dzielenie przez zero;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 14: tworzona jest instancja klasy </span><b><span style="color: #000000">[SplFixedArray]</span></b><span style="color: #000000">. Klasa ta umożliwia utworzenie tablicy o stałych granicach i indeksach całkowitoliczbowych;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 18: następuje dostęp do nieistniejącego elementu tablicy;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span>
+<span class="normal"><a href="#__codelineno-0-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">Notice</span><span class="p">:</span> <span class="n">Undefined</span> <span class="n">index</span><span class="p">:</span> <span class="n">abcd</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">01.</span><span class="n">php</span> <span class="n">on</span> <span class="n">line</span> <span class="mi">9</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="ne">Warning</span><span class="p">:</span> <span class="n">Division</span> <span class="n">by</span> <span class="n">zero</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">01.</span><span class="n">php</span> <span class="n">on</span> <span class="n">line</span> <span class="mi">11</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="nb">float</span><span class="p">(</span><span class="n">INF</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="n">Fatal</span> <span class="n">error</span><span class="p">:</span> <span class="n">Uncaught</span> <span class="n">RuntimeException</span><span class="p">:</span> <span class="n">Index</span> <span class="n">invalid</span> <span class="ow">or</span> <span class="n">out</span> <span class="n">of</span> <span class="nb">range</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">01.</span><span class="n">php</span><span class="p">:</span><span class="mi">18</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">Stack</span> <span class="n">trace</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="c1">#0 {main}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="n">thrown</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">01.</span><span class="n">php</span> <span class="n">on</span> <span class="n">line</span> <span class="mi">18</span>
+</code></pre></div></td></tr></table></div>
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersz 1 wyników: próba uzyskania dostępu do nieistniejącego klucza tablicy powoduje błąd PHP o poziomie </span><b><span style="color: #000000">[E_NOTICE]</span></b><span style="color: #000000">. Nie powoduje to przerwania wykonywania skryptu;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 3 wyników: dzielenie liczby przez zero powoduje błąd PHP o poziomie </span><b><span style="color: #000000">[E_WARNING]</span></b><span style="color: #000000">. Nie przerywa to wykonywania skryptu;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 6–9 wyników: próba dostępu do nieistniejącego indeksu tablicy o numerze </span><b><span style="color: #000000">[SplFixedArray] </span></b><span style="color: #000000">powoduje wyjątek typu </span><b><span style="color: #000000">[RuntimeException] </span></b><span style="color: #000000">i przerywa wykonywanie skryptu;</span>
+  </li>
+</ul>
+
+<p><span id="toc42690270" name="toc42690270" class="odt-bookmark-anchor"></span>
+<span id="toc42690656" name="toc42690656" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc787992244347140" name="refheadingtoc787992244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689884" name="toc42689884" class="odt-bookmark-anchor"></span></p>
+<h2 id="76-obsuga-wyjatkow">7.6. <span style="color: #4f81bd">Obsługa wyjątków</span></h2>
+<p><span style="color: #000000">Skrypt </span><strong><span style="color: #000000">[exceptions-02.php] </span></strong><span style="color: #000000">pokazuje, jak obsługiwać wyjątki:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// wyświetla się wszystkie błędy</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;error_reporting&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000000">E_ALL);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;display_errors&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span>&quot;on&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// kod jest otoczony blokiem try / catch</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">$var</span> <span style="color:#000000">=</span> <span style="color:#000000">[];</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// nieznany klucz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$var</span>[&quot;abcd&quot;];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dzielenie przez zero</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">$var</span> <span style="color:#000000">=</span> <span style="color:#000080">7</span> <span style="color:#000000">/</span> <span style="color:#000080">0</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>var_dump(<span style="color:#0000ff">$var</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// tablica o stałych granicach</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$array</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>\SplFixedArray(<span style="color:#000080">5</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[1]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[4]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#008000">&quot;foo&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// indeks poza zakresem</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[5]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">8</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// sprawdzanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;ce message ne sera pas affiché\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\Throwable<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// \Throwable to interfejs implementowany przez większość błędów i wyjątków</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetla się wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;erreur, message : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;, type : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span>get_class(<span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">skrypt jest tym samym, który został przedstawiony w poprzednim akapicie. Tylko że teraz kod w wierszach 8–19, który może powodować błędy, został otoczony strukturą </span><b><span style="color: #000000">try / catch</span></b><span style="color: #000000">: jeśli kod w wierszach 8–21 wywoła wyjątek lub błąd, zostanie on obsłużony przez klauzulę </span><b><span style="color: #000000">catch </span></b><span style="color: #000000">w wierszach 22–26;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 22: parametrem klauzuli </span><b><span style="color: #000000">[catch] </span></b><span style="color: #000000">jest typ wyjątku lub błędu, który chcemy obsłużyć. Ustawiając jako typ </span><b><span style="color: #000000">[\Throwable]</span></b><span style="color: #000000">, który jest interfejsem, wskazujemy, że chcemy obsłużyć każdą instancję klasy implementującej interfejs </span><b><span style="color: #000000">[\Throwable]</span></b><span style="color: #000000">. Ponieważ wszystkie klasy błędów i wyjątków implementują ten interfejs, klauzula </span><b><span style="color: #000000">[catch] </span></b><span style="color: #000000">obsługuje tutaj każdy błąd/wyjątek zawarty w klasie;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 19: instrukcja, która wywołuje błąd i powoduje wystąpienie wyjątku. Gdy tylko wystąpi wyjątek, następuje przejście do klauzuli </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">. Kod znajdujący się za wierszem 19 nie zostanie zatem wykonany;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">Notice</span><span class="p">:</span> <span class="n">Undefined</span> <span class="n">index</span><span class="p">:</span> <span class="n">abcd</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">02.</span><span class="n">php</span> <span class="n">on</span> <span class="n">line</span> <span class="mi">10</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="ne">Warning</span><span class="p">:</span> <span class="n">Division</span> <span class="n">by</span> <span class="n">zero</span> <span class="ow">in</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2019</span>\<span class="n">dev</span>\<span class="n">php7</span>\<span class="n">php5</span><span class="o">-</span><span class="n">exemples</span>\<span class="n">exemples</span>\<span class="n">exceptions</span>\<span class="n">exceptions</span><span class="o">-</span><span class="mf">02.</span><span class="n">php</span> <span class="n">on</span> <span class="n">line</span> <span class="mi">12</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="nb">float</span><span class="p">(</span><span class="n">INF</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="n">erreur</span><span class="p">,</span> <span class="n">message</span> <span class="p">:</span> <span class="n">Index</span> <span class="n">invalid</span> <span class="ow">or</span> <span class="n">out</span> <span class="n">of</span> <span class="nb">range</span><span class="p">,</span> <span class="nb">type</span> <span class="p">:</span> <span class="n">RuntimeException</span>
+</code></pre></div></td></tr></table></div>
+<p><strong><span style="color: #000000">Komentarz do wyników</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 1 i 3: występują błędy o poziomie </span><b><span style="color: #000000">[E_NOTICE] </span></b><span style="color: #000000">i </span><b><span style="color: #000000">[E_WARNING]</span></b><span style="color: #000000">. Błędy te nie są wyjątkami, a zatem nie są obsługiwane przez klauzulę </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 5: pojawia się komunikat o błędzie zapisany w klauzuli </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">. Oznacza to, że wystąpił wyjątek wywodzący się z </span><b><span style="color: #000000">[\Exception] </span></b><span style="color: #000000">lub błąd wywodzący się z </span><b><span style="color: #000000">[\Error]</span></b><span style="color: #000000">. Widzimy tutaj, że chodzi o klasę </span><b><span style="color: #000000">[\RuntimeException]</span></b><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><span id="toc42690271" name="toc42690271" class="odt-bookmark-anchor"></span>
+<span id="toc42690657" name="toc42690657" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788012244347140" name="refheadingtoc788012244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689885" name="toc42689885" class="odt-bookmark-anchor"></span></p>
+<h2 id="77-parametry-klauzuli-catch">7.7. <span style="color: #4f81bd"><strong>Parametry klauzuli</strong> [catch]</span></h2>
+<p><span style="color: #000000">Przyjrzyjmy się poniższemu skryptowi </span><strong><span style="color: #000000">[exceptions-03.php]</span></strong><span style="color: #000000">:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// wyświetlane są wszystkie błędy</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;error_reporting&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000000">E_ALL);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span>&quot;display_errors&quot;<span style="color:#000000">,</span><span style="color:#008080"> </span>&quot;on&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// tablica o stałych granicach</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$array</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>\SplFixedArray(<span style="color:#000080">5</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// indeks poza granicami</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[5]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">8</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\Throwable<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlanie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 1 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wskaźnik poza granicami</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[5]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">8</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlanie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 2 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wartość poza zakresem</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>$array<span style="font-weight:bold;color:#000000">[5]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">8</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\RuntimeException<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 3 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dzielenie przez 0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>intdiv(<span style="color:#000080">5</span>,<span style="color:#008080"> </span><span style="color:#000080">0</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\Throwable<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 4 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dzielenie przez 0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>intdiv(<span style="color:#000080">5</span>,<span style="color:#008080"> </span><span style="color:#000080">0</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\DivisionByzeroError<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 5 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dzielenie przez 0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>intdiv(<span style="color:#000080">5</span>,<span style="color:#008080"> </span><span style="color:#000080">0</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\Error<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 6 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// dzielenie przez 0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>intdiv(<span style="color:#000080">5</span>,<span style="color:#008080"> </span><span style="color:#000080">0</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur 6 : &quot;</span><span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 8–31: trzy różne sposoby obsługi wyjątku generowanego przez użycie nieprawidłowego indeksu w klasie </span><b><span style="color: #000000">[\SplFixedArray]</span></b><span style="color: #000000">. Widzieliśmy, że błąd ten generuje wyjątek typu </span><b><span style="color: #000000">[RuntimeException]</span></b><span style="color: #000000">;</span>
+    <ul>
+      <li><span style="color: #000000">wiersz 12: obsługuje błąd typu </span><b><span style="color: #000000">[\Throwable]</span></b><span style="color: #000000">. Jest to poprawne, ponieważ typ </span><b><span style="color: #000000">[RuntimeException] </span></b><span style="color: #000000">wywodzi się z typu </span><b><span style="color: #000000">[\Exception], </span></b><span style="color: #000000">który implementuje interfejs </span><b><span style="color: #000000">[\Throwable]</span></b><span style="color: #000000">;</span>
+      </li>
+      <li><span style="color: #000000">wiersz 20: obsługuje błąd typu </span><b><span style="color: #000000">[\Exception]</span></b><span style="color: #000000">. Jest to poprawne, ponieważ typ </span><b><span style="color: #000000">[RuntimeException] </span></b><span style="color: #000000">wywodzi się z typu </span><b><span style="color: #000000">[\Exception]</span></b><span style="color: #000000">;</span>
+      </li>
+      <li><span style="color: #000000">wiersz 28: obsługuje błąd typu </span><b><span style="color: #000000">[\RuntimeException]</span></b><span style="color: #000000">. Jest to preferowana metoda, ponieważ jest to dokładny typ wygenerowanego wyjątku;</span>
+      </li>
+    </ul>
+  </li>
+  <li><span style="color: #000000">wiersze 32–62: 4 różne sposoby obsługi wyjątku generowanego przez funkcję </span><b><span style="color: #000000">[intdiv] </span></b><span style="color: #000000">w przypadku przekazania jej dzielnika równego 0. Funkcja </span><b><span style="color: #000000">[ intdiv ( int $dividend , int $divisor ) : int] </span></b><span style="color: #000000">wykonuje dzielenie całkowitoliczbowe $dividend / $divisor. Gdy dzielnik wynosi zero, generowany jest wyjątek </span><b><span style="color: #000000">[\DivisionByzeroError]</span></b><span style="color: #000000">;</span>
+    <ul>
+      <li><span style="color: #000000">wiersz 35: przechwytuje się każdy błąd implementujący interfejs </span><b><span style="color: #000000">[\Throwable]</span></b><span style="color: #000000">. Jest to poprawne;</span>
+      </li>
+      <li><span style="color: #000000">wiersz 43: przechwytuje się dokładny typ błędu: jest to preferowana metoda;</span>
+      </li>
+      <li><span style="color: #000000">wiersz 51: przechwytuje się typ </span><b><span style="color: #000000">[\Error]</span></b><span style="color: #000000">. Jest to poprawne, ponieważ klasa </span><b><span style="color: #000000">[DivisionByzeroError] </span></b><span style="color: #000000">dziedziczy po klasie </span><b><span style="color: #000000">[Error]</span></b><span style="color: #000000">;</span>
+      </li>
+      <li><span style="color: #000000">wiersz 59: przechwytuje się typ </span><b><span style="color: #000000">[\Exception]</span></b><span style="color: #000000">. Jest to nieprawidłowe, ponieważ klasa </span><b><span style="color: #000000">[DivisionByzeroError] </span></b><span style="color: #000000">nie ma żadnego związku z klasą </span><b><span style="color: #000000">[\Exception]</span></b><span style="color: #000000">;</span>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>Erreur 1 : Index invalid or out of range
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Erreur 2 : Index invalid or out of range
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Erreur 3 : Index invalid or out of range
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Erreur 4 : Division by zero
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Erreur 5 : Division by zero
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Erreur 6 : Division by zero
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Fatal error: Uncaught DivisionByZeroError: Division by zero in C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-03.php:58
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Stack trace:
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>#0 C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-03.php(58): intdiv(5, 0)
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>#1 {main}
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a>thrown in C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-03.php on line 58
+</code></pre></div></td></tr></table></div>
+<p><span id="toc42690272" name="toc42690272" class="odt-bookmark-anchor"></span>
+<span id="toc42690658" name="toc42690658" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788032244347140" name="refheadingtoc788032244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689886" name="toc42689886" class="odt-bookmark-anchor"></span></p>
+<h2 id="78-klauzula-finally">7.8. <span style="color: #4f81bd"><strong>Klauzula</strong> [finally]</span></h2>
+<p>Konstrukcja try / catch może zawierać trzeci element i przybrać postać <strong>try / catch / finally</strong>. Kod klauzuli <strong>[finally]</strong> jest wykonywany w obu poniższych przypadkach:</p>
+<ul>
+  <li>klauzula <b>[try] </b>nie generuje wyjątku. Jest wówczas wykonywana w całości, a następnie wykonanie kodu przechodzi do klauzuli <b>[finally], </b>która jest wykonywana w całości;
+  </li>
+  <li>klauzula <b>[try] </b>generuje wyjątek. Jest ona wówczas wykonywana do instrukcji, która generuje wyjątek. Następnie wykonanie kodu przechodzi do klauzuli <b>[catch], </b>która jest wykonywana w całości. Następnie wykonanie kodu przechodzi do klauzuli <b>[finally], </b>która jest wykonywana w całości;
+  </li>
+</ul>
+
+<p>Ostatecznie kod klauzuli <strong>[finally]</strong> jest nadal wykonywany. Ten scenariusz jest przydatny w następującym przypadku:</p>
+<ul>
+  <li>w klauzuli <b>[try] </b>kod uzyskał zasoby (pliki, bazy danych, połączenia sieciowe, kolejki). Zazwyczaj zasoby te są kosztowne pod względem pamięci. Należy je zatem zwolnić (najczęściej mówi się <b>o „zamknięciu”</b>) tak szybko, jak to możliwe;
+  </li>
+  <li>jeśli zasoby zostały pobrane w scenariuszu <b>[try]</b>, ich zwrot zostanie umieszczony w scenariuszu <b>[finally]</b>. Dzięki temu mamy pewność, że w każdym przypadku (niezależnie od tego, czy wystąpił błąd, czy nie) pobrane zasoby zostaną zwrócone do systemu;
+  </li>
+</ul>
+
+<p>Poniższy skrypt <strong>[exemples/exceptions/exceptions-04.php]</strong> ilustruje działanie klauzuli <strong>[finally]</strong> w różnych sytuacjach:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// lub tworzy instancję wyjątku</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$e</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>\<span style="font-weight:bold">Exception</span>(<span style="color:#008000">&quot;Erreur…&quot;</span>);    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">var_dump(<span style="color:#0000ff">$e</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// pierwszy test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Premier test\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$e</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Terminé\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// drugi test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Second test\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Terminé\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// trzeci test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Troisième test\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>return;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Terminé\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>Komentarze do kodu</strong></p>
+<ul>
+  <li>wiersz 4: $e jest instancją predefiniowanej klasy <b>[\Exception]</b>. Zostanie ona wywołana w różnych miejscach;
+  </li>
+  <li>wiersze 8–15: wyjątek $e jest wywoływany w <b>[try] </b>(wiersz 10);
+  </li>
+  <li>wiersz 11: wyjątek <b>[\Exception] </b>zostaje przechwycony, a komunikat o błędzie zapisany na konsoli;
+  </li>
+  <li>wiersze 13–15: klauzula <b>[finally] </b>zapisuje komunikat. Zgodnie z tym, co zostało powiedziane wcześniej, komunikat ten powinien być zapisywany zawsze, niezależnie od tego, czy w <b>[try]</b> wystąpił błąd, czy nie;
+  </li>
+  <li>wiersze 18–24: w <b>[try]</b> nie ma błędu. W tym miejscu również powinno nastąpić przejście do <b>[finally]</b>;
+  </li>
+  <li>wiersze 27–34: w bloku try znajduje się instrukcja <b>[return] </b>i nie ma błędu. Można zatem zastanawiać się, czy nastąpi przejście do klauzuli <b>[finally]</b>. Wykonanie pokazuje, że tak;
+  </li>
+</ul>
+
+<p><strong>Wyniki</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span>
+<span class="normal"><a href="#__codelineno-3-5">5</a></span>
+<span class="normal"><a href="#__codelineno-3-6">6</a></span>
+<span class="normal"><a href="#__codelineno-3-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>Premier test
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>Erreur…
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>Terminé
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>Second test
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>Terminé
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>Troisième test
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>Terminé
+</code></pre></div></td></tr></table></div>
+<p>Przyjrzyjmy się innemu przypadkowi <strong>[exceptions-05.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// czwarty test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Quatrième test\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>exit;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Terminé\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersz 6: instrukcja </span><b><span style="color: #000000">[exit] </span></b><span style="color: #000000">natychmiast zatrzymuje wykonywanie skryptu: klauzula </span><b><span style="color: #000000">[finally] </span></b><span style="color: #000000">nie jest wykonywana;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 4–9: przykład konstrukcji try / catch / finally bez klauzuli </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">. Jest to możliwe;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>Quatrième test
+</code></pre></div></td></tr></table></div>
+<p><span id="toc42690273" name="toc42690273" class="odt-bookmark-anchor"></span>
+<span id="toc42690659" name="toc42690659" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788052244347140" name="refheadingtoc788052244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689887" name="toc42689887" class="odt-bookmark-anchor"></span></p>
+<h2 id="79-tworzenie-wasnych-klas-wyjatkow">7.9. <span style="color: #4f81bd">Tworzenie własnych klas wyjątków</span></h2>
+<p>W nieco większym projekcie warto rozróżniać różne błędy, umieszczając je w różnych klasach wyjątków. W poprzednim skrypcie widzieliśmy, że każdy wyjątek może zostać przechwycony przez klauzulę <strong>[catch (\Throwable]</strong>. Jest to zalecane, jeśli nie mamy pojęcia, jaki błąd został przechwycony, a sposób obsługi jest taki sam dla wszystkich błędów. Czasami tak właśnie jest, ale często trzeba dostosować sposób obsługi do konkretnego rodzaju błędu. W takim przypadku należy rozróżnić poszczególne błędy.</p>
+<p>Przyjrzyjmy się poniższemu skryptowi <strong>[exceptions-06.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// definiujemy własną rodzinę wyjątków</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Exception1<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>\RuntimeException<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Exception2<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>\RuntimeException<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// lub korzystamy z naszych wyjątków</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$e1</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Exception1(<span style="color:#008000">&quot;Erreur1…&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">var_dump(<span style="color:#0000ff">$e1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$e2</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Exception2(<span style="color:#008000">&quot;Erreur2…&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">var_dump(<span style="color:#0000ff">$e2</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// pierwszy test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#000000">(</span>&quot;premier test\n&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// rzucamy wyjątek typu Exception1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$e1</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception1<span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 1&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception2<span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 2&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// drugi test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#000000">(</span>&quot;second test\n&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wywołujemy wyjątek typu Exception2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$e2</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception1<span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 1&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex1</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception2<span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 2&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// trzeci test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#000000">(</span>&quot;troisième test\n&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wywołano wyjątek typu Exception1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$e1</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception1<span style="color:#008080"> </span>|<span style="color:#008080"> </span>Exception2<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 1 ou 2&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// czwarty test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#000000">(</span>&quot;quatrième test\n&quot;<span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// wywołano wyjątek typu Exception2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$e2</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(Exception1<span style="color:#008080"> </span>|<span style="color:#008080"> </span>Exception2<span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;Exception 1 ou 2&quot;<span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot;\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>-&gt;getMessage()<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 4–10: definiujemy dwie klasy </span><b><span style="color: #000000">[Exception1] </span></b><span style="color: #000000">i </span><b><span style="color: #000000">[Exception2], </span></b><span style="color: #000000">obie wywodzące się z predefiniowanej klasy </span><b><span style="color: #000000">[\RuntimeException]</span></b><span style="color: #000000">. Treść tych klas jest pusta. Innymi słowy, wykorzystuje się je wyłącznie ze względu na ich typy: właśnie dzięki temu, że mają one różne typy, będziemy mogli rozróżnić te dwa wyjątki w klauzulach </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 13–16: definiujemy dwie zmienne $e1 i $e2 o typach odpowiednio </span><b><span style="color: #000000">[Exception1] </span></b><span style="color: #000000">i </span><b><span style="color: #000000">[Exception2]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 20–29: zastosowano strukturę try / catch / catch. Pozwala to na obsługę różnych typów wyjątków za pomocą różnych klauzul </span><b><span style="color: #000000">[catch]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 23: przechwytuje wyjątki typu </span><b><span style="color: #000000">[Exception1]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 26: przechwytuje wyjątki typu </span><b><span style="color: #000000">[Exception2]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 49: przechwytuje wyjątki typu </span><b><span style="color: #000000">[Exception1] </span></b><span style="color: #000000">lub (|) </span><b><span style="color: #000000">[Exception2]</span></b><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span>
+<span class="normal"><a href="#__codelineno-5-26">26</a></span>
+<span class="normal"><a href="#__codelineno-5-27">27</a></span>
+<span class="normal"><a href="#__codelineno-5-28">28</a></span>
+<span class="normal"><a href="#__codelineno-5-29">29</a></span>
+<span class="normal"><a href="#__codelineno-5-30">30</a></span>
+<span class="normal"><a href="#__codelineno-5-31">31</a></span>
+<span class="normal"><a href="#__codelineno-5-32">32</a></span>
+<span class="normal"><a href="#__codelineno-5-33">33</a></span>
+<span class="normal"><a href="#__codelineno-5-34">34</a></span>
+<span class="normal"><a href="#__codelineno-5-35">35</a></span>
+<span class="normal"><a href="#__codelineno-5-36">36</a></span>
+<span class="normal"><a href="#__codelineno-5-37">37</a></span>
+<span class="normal"><a href="#__codelineno-5-38">38</a></span>
+<span class="normal"><a href="#__codelineno-5-39">39</a></span>
+<span class="normal"><a href="#__codelineno-5-40">40</a></span>
+<span class="normal"><a href="#__codelineno-5-41">41</a></span>
+<span class="normal"><a href="#__codelineno-5-42">42</a></span>
+<span class="normal"><a href="#__codelineno-5-43">43</a></span>
+<span class="normal"><a href="#__codelineno-5-44">44</a></span>
+<span class="normal"><a href="#__codelineno-5-45">45</a></span>
+<span class="normal"><a href="#__codelineno-5-46">46</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>object(Exception1)#1 (7) {
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>  [&quot;message&quot;:protected]=&gt;
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>  string(10) &quot;Erreur1…&quot;
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>  [&quot;string&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>  string(0) &quot;&quot;
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>  [&quot;code&quot;:protected]=&gt;
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>  int(0)
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>  [&quot;file&quot;:protected]=&gt;
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>  string(76) &quot;C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-06.php&quot;
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>  [&quot;line&quot;:protected]=&gt;
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a>  int(13)
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>  [&quot;trace&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a>  array(0) {
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a>  }
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>  [&quot;previous&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a>  NULL
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a>}
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a>object(Exception2)#2 (7) {
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a>  [&quot;message&quot;:protected]=&gt;
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a>  string(10) &quot;Erreur2…&quot;
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a>  [&quot;string&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a>  string(0) &quot;&quot;
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a>  [&quot;code&quot;:protected]=&gt;
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a>  int(0)
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a>  [&quot;file&quot;:protected]=&gt;
+<a id="__codelineno-5-26" name="__codelineno-5-26"></a>  string(76) &quot;C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-06.php&quot;
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a>  [&quot;line&quot;:protected]=&gt;
+<a id="__codelineno-5-28" name="__codelineno-5-28"></a>  int(15)
+<a id="__codelineno-5-29" name="__codelineno-5-29"></a>  [&quot;trace&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-30" name="__codelineno-5-30"></a>  array(0) {
+<a id="__codelineno-5-31" name="__codelineno-5-31"></a>  }
+<a id="__codelineno-5-32" name="__codelineno-5-32"></a>  [&quot;previous&quot;:&quot;Exception&quot;:private]=&gt;
+<a id="__codelineno-5-33" name="__codelineno-5-33"></a>  NULL
+<a id="__codelineno-5-34" name="__codelineno-5-34"></a>}
+<a id="__codelineno-5-35" name="__codelineno-5-35"></a>premier test
+<a id="__codelineno-5-36" name="__codelineno-5-36"></a>Exception 1
+<a id="__codelineno-5-37" name="__codelineno-5-37"></a>Erreur1…
+<a id="__codelineno-5-38" name="__codelineno-5-38"></a>second test
+<a id="__codelineno-5-39" name="__codelineno-5-39"></a>Exception 2
+<a id="__codelineno-5-40" name="__codelineno-5-40"></a>Erreur2…
+<a id="__codelineno-5-41" name="__codelineno-5-41"></a>troisième test
+<a id="__codelineno-5-42" name="__codelineno-5-42"></a>Exception 1 ou 2
+<a id="__codelineno-5-43" name="__codelineno-5-43"></a>Erreur1…
+<a id="__codelineno-5-44" name="__codelineno-5-44"></a>quatrième test
+<a id="__codelineno-5-45" name="__codelineno-5-45"></a>Exception 1 ou 2
+<a id="__codelineno-5-46" name="__codelineno-5-46"></a>Erreur2…
+</code></pre></div></td></tr></table></div>
+<p><strong><span style="color: #000000">Komentarze do wyników</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 1–17: „treść” wyjątku:</span>
+    <ul>
+      <li><span style="color: #000000">wiersze 2–3: komunikat o błędzie;</span>
+      </li>
+      <li><span style="color: #000000">wiersze 6–7: kod błędu;</span>
+      </li>
+      <li><span style="color: #000000">wiersze 8–9: nazwa pliku, w którym wystąpił wyjątek;</span>
+      </li>
+      <li><span style="color: #000000">wiersze 10–11: wiersz, w którym wystąpił wyjątek;</span>
+      </li>
+      <li><span style="color: #000000">wiersze 15–16: poprzedni wyjątek. Wyjątek może zawierać w sobie inny wyjątek, tworząc w ten sposób stos wyjątków. Atrybut </span><b><span style="color: #000000">[previous] </span></b><span style="color: #000000">umożliwi wykorzystanie tego stosu;</span>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="toc42690274" name="toc42690274" class="odt-bookmark-anchor"></span>
+<span id="toc42690660" name="toc42690660" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788072244347140" name="refheadingtoc788072244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689888" name="toc42689888" class="odt-bookmark-anchor"></span></p>
+<h2 id="710-ponowne-wywoanie-wyjatku">7.10. <span style="color: #4f81bd">Ponowne wywołanie wyjątku</span></h2>
+<p><span style="color: #000000">Wyjątek może zostać wywołany wielokrotnie, jak pokazuje poniższy skrypt </span><strong><span style="color: #000000">[exceptions-07.php]</span></strong><span style="color: #000000">:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">try<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">try</span><span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// wywołujemy wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span>throw<span style="color:#008080"> </span>new<span style="color:#008080"> \</span>Exception(<span style="color:#008000">&quot;test&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>}<span style="color:#008080"> </span><span style="font-weight:bold">catch</span><span style="color:#008080"> </span>(\<span style="font-weight:bold">Exception</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// ponownie rzucamy przechwycony wyjątek</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">throw</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span>}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// program poprawnie przechodzi do bloku finally</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;finally 1\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>catch<span style="color:#008080"> </span>(\Exception<span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// początkowy wyjątek jest prawidłowo przechwycony</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$ex2</span><span style="color:#000000">-&gt;getMessage()</span><span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span>&quot; dans try / catch / finally externe\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}<span style="color:#008080"> </span>finally<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// program przejdzie do bloku finally</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span>&quot;finally 2\n&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersz 6: wywołujemy wyjątek;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 7: przechwytuje się go;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 9: ponownie wywołuje się wyjątek. Przechodzi on wówczas do struktury try / catch / finally wyższego poziomu;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 14: ponownie przechwytuje się wyjątek;</span>
+  </li>
+  <li><span style="color: #000000">wiersze 10–12: wykonanie pokazuje, że nawet po wywołaniu </span><b><span style="color: #000000">[throw] </span></b><span style="color: #000000">w wierszu 9 program przechodzi do klauzuli </span><b><span style="color: #000000">[finally] </span></b><span style="color: #000000">w bloku try / catch / finally;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>finally 1
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>test dans try / catch / finally externe
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>finally 2
+</code></pre></div></td></tr></table></div>
+<p><span id="toc42690275" name="toc42690275" class="odt-bookmark-anchor"></span>
+<span id="toc42690661" name="toc42690661" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc788092244347140" name="refheadingtoc788092244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689889" name="toc42689889" class="odt-bookmark-anchor"></span></p>
+<h2 id="711-wykorzystanie-stosu-wyjatkow">7.11. <span style="color: #4f81bd">Wykorzystanie stosu wyjątków</span></h2>
+<p><span style="color: #000000">Wyjątek może zawierać w sobie inny wyjątek, który z kolei może zawierać kolejny, tworząc w ten sposób stos wyjątków. Oto przykład </span><strong><span style="color: #000000">[exceptions-08.php]</span></strong><span style="color: #000000">:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span>
+<span class="normal"><a href="#__codelineno-7-22">22</a></span>
+<span class="normal"><a href="#__codelineno-7-23">23</a></span>
+<span class="normal"><a href="#__codelineno-7-24">24</a></span>
+<span class="normal"><a href="#__codelineno-7-25">25</a></span>
+<span class="normal"><a href="#__codelineno-7-26">26</a></span>
+<span class="normal"><a href="#__codelineno-7-27">27</a></span>
+<span class="normal"><a href="#__codelineno-7-28">28</a></span>
+<span class="normal"><a href="#__codelineno-7-29">29</a></span>
+<span class="normal"><a href="#__codelineno-7-30">30</a></span>
+<span class="normal"><a href="#__codelineno-7-31">31</a></span>
+<span class="normal"><a href="#__codelineno-7-32">32</a></span>
+<span class="normal"><a href="#__codelineno-7-33">33</a></span>
+<span class="normal"><a href="#__codelineno-7-34">34</a></span>
+<span class="normal"><a href="#__codelineno-7-35">35</a></span>
+<span class="normal"><a href="#__codelineno-7-36">36</a></span>
+<span class="normal"><a href="#__codelineno-7-37">37</a></span>
+<span class="normal"><a href="#__codelineno-7-38">38</a></span>
+<span class="normal"><a href="#__codelineno-7-39">39</a></span>
+<span class="normal"><a href="#__codelineno-7-40">40</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-14" name="__codelineno-7-14"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="c1">// definiujemy własną rodzinę wyjątków</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span class="k">class</span> <span class="nc">Exception1</span> <span class="k">extends</span> <span class="nx">\RuntimeException</span> <span class="p">{</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span class="p">}</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="k">class</span> <span class="nc">Exception2</span> <span class="k">extends</span> <span class="nx">\RuntimeException</span> <span class="p">{</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22"></a>
+<a id="__codelineno-7-23" name="__codelineno-7-23"></a><span class="p">}</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24"></a>
+<a id="__codelineno-7-25" name="__codelineno-7-25"></a><span class="k">class</span> <span class="nc">Exception3</span> <span class="k">extends</span> <span class="nx">\RuntimeException</span> <span class="p">{</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26"></a>
+<a id="__codelineno-7-27" name="__codelineno-7-27"></a><span class="p">}</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28"></a>
+<a id="__codelineno-7-29" name="__codelineno-7-29"></a><span class="c1">// lub korzystamy z naszych wyjątków</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30"></a><span class="nv">$e1</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Exception1</span><span class="p">(</span><span class="s2">&quot;Erreur 1…&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="k">new</span> <span class="nx">Exception2</span><span class="p">(</span><span class="s2">&quot;Erreur 2…&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="k">new</span> <span class="nx">Exception3</span><span class="p">(</span><span class="s2">&quot;Erreur 3…&quot;</span><span class="p">)));</span>
+<a id="__codelineno-7-31" name="__codelineno-7-31"></a><span class="nb">var_dump</span><span class="p">(</span><span class="nv">$e1</span><span class="p">);</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32"></a><span class="c1">// obsługa bieżącego wyjątku</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33"></a><span class="k">print</span> <span class="nv">$e1</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34"></a><span class="nv">$e</span> <span class="o">=</span> <span class="nv">$e1</span><span class="p">;</span>
+<a id="__codelineno-7-35" name="__codelineno-7-35"></a><span class="k">while</span> <span class="p">(</span><span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getPrevious</span><span class="p">()</span> <span class="o">!==</span> <span class="k">NULL</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-7-36" name="__codelineno-7-36"></a>   <span class="c1">// poprzedni wyjątek</span>
+<a id="__codelineno-7-37" name="__codelineno-7-37"></a>  <span class="nv">$e</span> <span class="o">=</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getPrevious</span><span class="p">();</span>
+<a id="__codelineno-7-38" name="__codelineno-7-38"></a>   <span class="c1">// komunikat o błędzie</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39"></a>  <span class="k">print</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong><span style="color: #000000">Komentarze</span></strong></p>
+<ul>
+  <li><span style="color: #000000">wiersze 4–14: definiują trzy klasy wyjątków wywodzące się z predefiniowanego wyjątku </span><b><span style="color: #000000">[RuntimeException]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">wiersz 17: instancja klasy </span><b><span style="color: #000000">[Exception3] </span></b><span style="color: #000000">jest zawarta w instancji klasy </span><b><span style="color: #000000">[Exception2], </span></b><span style="color: #000000">która z kolei jest zawarta w instancji klasy </span><b><span style="color: #000000">[Exception1]</span></b><span style="color: #000000">. W tym przypadku użyto konstruktora klasy </span><b><span style="color: #000000">[Exception]</span></b><span style="color: #000000">:</span>
+  </li>
+</ul>
+
+<p><img src="images/10000000000006030000006FF84FF42B.png" width="539" height="39" style="width:14.25cm;height:1.03cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006030000006FF84FF42B.png" /></p>
+<p><span style="color: #000000">Trzeci parametr konstruktora pozwala na enkapsulację wyjątku. Może to być przydatne w następującym scenariuszu:</span></p>
+<ul>
+  <li><span style="color: #000000">definiujemy metodę M, która może wygenerować wyjątek typu </span><b><span style="color: #000000">[Exception1] </span></b><span style="color: #000000">i wyłącznie tego typu, na przykład ze względu na kompatybilność z interfejsem;</span>
+  </li>
+  <li><span style="color: #000000">jednak w metodzie M mogą wystąpić inne typy wyjątków. Aby zgłosić błąd do kodu wywołującego metodę M, należy zatem enkapsulować te wyjątki w typie </span><b><span style="color: #000000">[Exception1]</span></b><span style="color: #000000">, który następnie zostanie wywołany. Pozwala to uniknąć utraty informacji zawartej w enkapsulowanym wyjątku, który był pierwotną przyczyną błędu;</span>
+  </li>
+</ul>
+
+<ul>
+  <li><span style="color: #000000">wiersze 20–27 pokazują, jak zarządzać stosem wyjątków wewnętrznych w ramach jednego wyjątku;</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Wyniki</span></strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">object(<span style="font-weight:bold">Exception1</span>)#1 (7) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;message&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  string(11) &quot;Erreur 1…&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;string&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  string(0) &quot;&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;code&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  int(1)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;file&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  string(76) &quot;C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-08.php&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;line&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  int(17)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;trace&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  array(0) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  [&quot;previous&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  object(<span style="font-weight:bold">Exception2</span>)#2 (7) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;message&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    string(11) &quot;Erreur 2…&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;string&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    string(0) &quot;&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;code&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    int(2)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;file&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    string(76) &quot;C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-08.php&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;line&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    int(17)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;trace&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    array(0) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    [&quot;previous&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    object(<span style="font-weight:bold">Exception3</span>)#3 (7) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;message&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      string(11) &quot;Erreur 3…&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;string&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      string(0) &quot;&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;code&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      int(0)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;file&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      string(76) &quot;C:\Data\st-2019\dev\php7\php5-exemples\exemples\exceptions\exceptions-08.php&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;line&quot;:protected]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      int(17)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;trace&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      array(0) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      [&quot;previous&quot;:&quot;Exception&quot;:private]=&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      NULL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Erreur 1…</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Erreur 2…</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Erreur 3…</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000"> </span></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Udostępnianie na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
